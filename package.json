@@ -30,7 +30,7 @@
     "url": "git+https://github.com/halitsever/nest-cloudflare-turnstile.git"
   },
   "license": "MIT",
-  "author": "Halit Sever <halitsever@protonmail.com>",
+  "author": "Halit Sever <halitsever@protonmail.com> (https://www.halit.org)",
   "type": "commonjs",
   "main": "dist/main.js",
   "types": "dist/main.d.ts",
