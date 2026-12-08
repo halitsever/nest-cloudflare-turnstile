@@ -116,6 +116,7 @@ If your NestJS app uses `@nestlab/google-recaptcha`, most of the move is renamin
 - [Upgrading from 0.0.x](https://projects.halit.org/nest-cloudflare-turnstile/migration)
 - [Migrating from reCAPTCHA (@nestlab/google-recaptcha)](https://projects.halit.org/nest-cloudflare-turnstile/from-google-recaptcha)
 - [Basic example](./examples/basic): a runnable app with Cloudflare's test keys
+- [Walkthrough](https://www.halit.org/posts/cloudflare-turnstile-nestjs): adding Turnstile to a NestJS app from the Cloudflare dashboard to a protected route, with the guard's real responses
 
 <p align="center">
   <a href="https://github.com/halitsever/nest-cloudflare-turnstile/issues"><img src="https://halitsever-api.vercel.app/api/issue" alt="Issues" /></a>
