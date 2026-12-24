@@ -1,4 +1,4 @@
-import { defineConfig } from 'vitepress';
+import { defineConfig, type HeadConfig } from 'vitepress';
 import pkg from '../../package.json' with { type: 'json' };
 import { codeThemeDark, codeThemeLight } from './code-theme';
 
@@ -55,7 +55,7 @@ function postJsonLd(fm: Record<string, any>, url: string) {
       url,
       mainEntityOfPage: url,
       datePublished: fm.date,
-      dateModified: fm.date,
+      dateModified: fm.updated ?? fm.date,
       inLanguage: 'en',
       image: `${siteUrl}og.png`,
       keywords: fm.keyword,
@@ -146,6 +146,21 @@ export default defineConfig({
         'meta',
         { property: 'og:type', content: fm.date ? 'article' : 'website' },
       ],
+      ...(fm.date
+        ? [
+            [
+              'meta',
+              { property: 'article:published_time', content: fm.date },
+            ] as HeadConfig,
+            [
+              'meta',
+              {
+                property: 'article:modified_time',
+                content: fm.updated ?? fm.date,
+              },
+            ] as HeadConfig,
+          ]
+        : []),
       ['meta', { property: 'og:title', content: title }],
       [
         'meta',

@@ -88,7 +88,7 @@ Two things that look like errors are normal, according to the same page: a `401`
 
 - Prefer **Managed Challenge** over the other types, as Cloudflare recommends.
 - Challenge pages break `fetch` and XHR calls, which expect JSON and get an HTML page. Cloudflare suggests Turnstile with pre-clearance for API routes, or a Turnstile widget on the form itself with the token checked on your server. The [get started guide](/get-started) does the latter for NestJS.
-- Exempt your own monitors and integrations with a WAF **Skip** rule placed before the challenge rule.
+- Exempt your own monitors and integrations with a WAF **Skip** rule placed before the challenge rule. Skip rules do not reach Bot Fight Mode; see [how to whitelist traffic in Bot Fight Mode](/blog/cloudflare-bot-fight-mode#how-to-whitelist-traffic-in-bot-fight-mode).
 - Combining challenges with other Rules features can cause loops, per Cloudflare's caution on the challenge page docs.
 
 ## A fake version to watch for

@@ -50,7 +50,7 @@ What Cloudflare does while a page says verifying you are human, why it may think
 
 ## [The \_\_cf_bm cookie: what Cloudflare stores and for how long](/blog/cf-bm-cookie)
 
-The __cf_bm cookie comes from Cloudflare Bot Management and Bot Fight Mode: what it holds, why it expires after 30 minutes, and whether it tracks you.
+Cloudflare sets __cf_bm for its bot products. What the value holds, why it lasts 30 minutes, consent, and why Firefox rejects it for invalid domain.
 
 ## [How much Cloudflare Turnstile costs, and what Enterprise adds](/blog/cloudflare-turnstile-pricing)
 
@@ -58,7 +58,7 @@ Cloudflare Turnstile pricing: the free plan has no cap on challenges, 20 widgets
 
 ## [Bot Fight Mode, Super Bot Fight Mode and Turnstile compared](/blog/cloudflare-bot-fight-mode)
 
-What Cloudflare Bot Fight Mode does, why it can block your own API and webhooks, how Super Bot Fight Mode differs, and when Turnstile on a form fits better.
+Bot Fight Mode challenges bot-like traffic on your whole Cloudflare domain. Turn it on or off, see what it blocked, whitelist an IP or use Super Bot Fight Mode.
 
 ## [How Cloudflare scores requests from bot to human](/blog/cloudflare-bot-score)
 
