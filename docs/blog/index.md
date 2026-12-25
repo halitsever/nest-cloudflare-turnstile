@@ -40,9 +40,9 @@ Use Cloudflare Turnstile test keys to build and test a form locally: site keys t
 
 Why a captcha widget alone protects nothing, what a server-side check must verify, and how a NestJS guard verifies Turnstile tokens on every request.
 
-## [Why a site asks you to unblock challenges.cloudflare.com, and how to fix it](/blog/unblock-challenges-cloudflare-com)
+## [Please unblock challenges.cloudflare.com to proceed: how to fix it](/blog/unblock-challenges-cloudflare-com)
 
-Why a site says please unblock challenges.cloudflare.com to proceed: what the domain does, what blocks it, how to check it, and the fix for site owners.
+Seeing "Please unblock challenges.cloudflare.com to proceed"? Test your browser in one click, then fix it in Chrome, on iPhone, in ChatGPT or on your network.
 
 ## [What happens while Cloudflare is verifying you are human](/blog/verifying-you-are-human)
 

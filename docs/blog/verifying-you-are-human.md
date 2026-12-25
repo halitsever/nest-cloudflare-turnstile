@@ -111,7 +111,7 @@ Cloudflare's docs list a high threat score for your IP, poor IP reputation (comm
 
 ## Related posts
 
-- [Why a site asks you to unblock challenges.cloudflare.com](/blog/unblock-challenges-cloudflare-com)
+- [Please unblock challenges.cloudflare.com to proceed: how to fix it](/blog/unblock-challenges-cloudflare-com)
 - [How Cloudflare scores requests from bot to human](/blog/cloudflare-bot-score)
 - [Bot Fight Mode, Super Bot Fight Mode and Turnstile compared](/blog/cloudflare-bot-fight-mode)
 - [All posts](/blog/)
