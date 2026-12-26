@@ -1,7 +1,7 @@
 ---
 title: 'Please Unblock challenges.cloudflare.com to Proceed: Fix'
 titleTemplate: false
-description: 'Seeing "Please unblock challenges.cloudflare.com to proceed"? Test your browser in one click, then fix it in Chrome, on iPhone, in ChatGPT or on your network.'
+description: 'Asked to unblock challenges.cloudflare.com to proceed? Test your browser in one click, then fix it in Chrome, on iPhone, in ChatGPT or on your network.'
 headline: 'Please unblock challenges.cloudflare.com to proceed: how to fix it'
 date: '2026-11-28'
 updated: '2026-12-25'
