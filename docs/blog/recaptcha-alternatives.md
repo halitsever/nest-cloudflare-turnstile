@@ -86,7 +86,7 @@ Yes. Every one of them hands the browser a token or solution that your server mu
 
 ## Related posts
 
-- [hCaptcha, reCAPTCHA and Turnstile compared](/blog/hcaptcha-vs-recaptcha-vs-turnstile)
+- [hCaptcha vs reCAPTCHA vs Turnstile, measured and compared](/blog/hcaptcha-vs-recaptcha-vs-turnstile)
 - [Turnstile or reCAPTCHA: what differs for your app](/blog/cloudflare-turnstile-vs-recaptcha)
 - [Captcha checks belong on the server](/blog/verify-captcha-server-side)
 - [All posts](/blog/)

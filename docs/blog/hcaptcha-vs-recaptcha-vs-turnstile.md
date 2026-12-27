@@ -1,12 +1,21 @@
 ---
-title: 'hCaptcha vs reCAPTCHA vs Cloudflare Turnstile'
+title: 'hCaptcha vs reCAPTCHA vs Turnstile: We Measured All Three'
 titleTemplate: false
-description: 'hCaptcha vs reCAPTCHA vs Cloudflare Turnstile: how each widget works, token lifetime, siteverify requests, free tiers and what changes on your server.'
-headline: 'hCaptcha, reCAPTCHA and Turnstile compared'
+description: 'hCaptcha vs reCAPTCHA vs Turnstile: what each widget adds to your page in our test, who sees a puzzle, free plans, scores, and which one to pick.'
+headline: 'hCaptcha vs reCAPTCHA vs Turnstile, measured and compared'
 date: '2026-11-28'
+updated: '2026-12-27'
 keyword: 'hcaptcha vs recaptcha'
 faq:
   [
+    {
+      'q': 'What is the difference between hCaptcha and reCAPTCHA?',
+      'a': 'They come from different companies and answer differently. reCAPTCHA is from Google and its v3 returns a score without showing anything. hCaptcha is from Intuition Machines, shows most visitors a challenge on the free plan and answers yes or no outside Enterprise. The code is nearly the same, because hCaptcha is API-compatible with reCAPTCHA v2.',
+    },
+    {
+      'q': 'Which captcha is the lightest?',
+      'a': 'Turnstile in our test: 337 KB in 3 requests, against 465 KB in 13 requests for reCAPTCHA v2 and 571 KB in 4 requests for hCaptcha. We used the public test keys, so live keys can differ.',
+    },
     {
       'q': 'Is hCaptcha better than reCAPTCHA?',
       'a': 'It depends on what you need. hCaptcha is API-compatible with reCAPTCHA v2 and easy to swap in, while reCAPTCHA v3 gives a score without any challenge. Compare the free plans and the challenge your visitors would see.',
@@ -22,11 +31,29 @@ faq:
   ]
 ---
 
-# hCaptcha, reCAPTCHA and Turnstile compared
+# hCaptcha vs reCAPTCHA vs Turnstile, measured and compared
 
-<p class="post-meta">By <a href="https://halit.org">Halit Sever</a> · <time datetime="2026-11-28">28 November 2026</time></p>
+<p class="post-meta">By <a href="https://halit.org">Halit Sever</a> · <time datetime="2026-11-28">28 November 2026</time>, updated <time datetime="2026-12-27">27 December 2026</time></p>
 
-<p class="lead">All three follow the same pattern: a widget in the browser produces a token, and your server sends that token with a secret key to the vendor's siteverify endpoint. The differences are in how the visitor is challenged, how long a token lives, what the answer contains and what the free plan covers.</p>
+<p class="lead">Pick reCAPTCHA v3 if you need a score, hCaptcha if you want a quick swap away from Google that keeps your reCAPTCHA v2 code, and Turnstile if you want no image puzzles on a free plan. We also loaded all three on an empty page: hCaptcha was the heaviest and Turnstile the lightest.</p>
+
+## What each widget adds to your page
+
+We put each vendor's checkbox widget on an otherwise empty page, with the public test key from its own docs, and counted what the browser downloaded before anyone clicked.
+
+|              | Requests | Downloaded | Domains | Cookies set   |
+| ------------ | -------- | ---------- | ------- | ------------- |
+| hCaptcha     | 4        | 571 KB     | 3       | `__cf_bm`     |
+| reCAPTCHA v2 | 13       | 465 KB     | 3       | `_GRECAPTCHA` |
+| Turnstile    | 3        | 337 KB     | 1       | none          |
+
+These are the middle values of three loads each, in Chrome on a Mac on 27 December 2026, with an empty cache every time. The sizes are compressed, as they travel over the network. Three limits to keep in mind:
+
+- Test keys skip the real risk check. With a live key a widget may load more, and a puzzle adds its images on top.
+- reCAPTCHA v3 is a different script, so its numbers will differ from the v2 checkbox here.
+- The files are cached, so a returning visitor downloads much less.
+
+If the form sits far down the page, load the widget when the visitor gets near it. Then the people who never reach the form download none of this.
 
 ## The short version
 
@@ -40,6 +67,13 @@ faq:
 | Free plan            | Essentials: up to 10,000 assessments a month per organization | Free plan with a classic challenge most visitors see          | Up to 20 widgets, no cap on challenges                                         |
 
 The figures come from each vendor's documentation and pricing page as of November 2026: [reCAPTCHA v3](https://developers.google.com/recaptcha/docs/v3), [reCAPTCHA verify](https://developers.google.com/recaptcha/docs/verify), [reCAPTCHA tiers](https://docs.cloud.google.com/recaptcha/docs/compare-tiers), [hCaptcha docs](https://docs.hcaptcha.com/), [hCaptcha Pro](https://www.hcaptcha.com/pro), [Turnstile server-side validation](https://developers.cloudflare.com/turnstile/get-started/server-side-validation/) and [Turnstile plans](https://developers.cloudflare.com/turnstile/plans/). Prices and limits change, so check those pages before you choose.
+
+## hCaptcha vs reCAPTCHA: the difference in short
+
+- **Company.** reCAPTCHA belongs to Google. hCaptcha belongs to Intuition Machines, which sells it as the choice for sites that do not want to send visitors to Google.
+- **What visitors see.** reCAPTCHA v3 shows nothing. The v2 checkbox shows images only to some visitors. hCaptcha shows a challenge to most visitors on the free plan.
+- **What you get back.** reCAPTCHA v3 gives a score from 0.0 to 1.0. hCaptcha gives a yes or no, with a risk score on Enterprise.
+- **Code.** The two are close enough that a v2 integration usually moves with new keys, a new script URL and a new siteverify address.
 
 ## How each one challenges a visitor
 
@@ -73,6 +107,14 @@ Cloudflare states that Turnstile "does not access, store, or transmit user commu
 For a Turnstile backend in NestJS, the [get started guide](/get-started) takes about four steps, and the [migration guide](/from-google-recaptcha) maps every `@nestlab/google-recaptcha` option to its Turnstile name.
 
 ## FAQ
+
+### What is the difference between hCaptcha and reCAPTCHA?
+
+They come from different companies and answer differently. reCAPTCHA is from Google and its v3 returns a score without showing anything. hCaptcha is from Intuition Machines, shows most visitors a challenge on the free plan and answers yes or no outside Enterprise. The code is nearly the same, because hCaptcha is API-compatible with reCAPTCHA v2.
+
+### Which captcha is the lightest?
+
+Turnstile in our test: 337 KB in 3 requests, against 465 KB in 13 requests for reCAPTCHA v2 and 571 KB in 4 requests for hCaptcha. We used the public test keys, so live keys can differ.
 
 ### Is hCaptcha better than reCAPTCHA?
 

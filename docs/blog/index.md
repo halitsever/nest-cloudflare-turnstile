@@ -8,9 +8,9 @@ description: 'Guides to Cloudflare Turnstile and its bot checks: token verificat
 
 <p class="lead">Notes on bot protection for web forms and APIs, written from Cloudflare's, Google's and hCaptcha's own documentation and from the source of nest-cloudflare-turnstile, the NestJS guard this site documents.</p>
 
-## [hCaptcha, reCAPTCHA and Turnstile compared](/blog/hcaptcha-vs-recaptcha-vs-turnstile)
+## [hCaptcha vs reCAPTCHA vs Turnstile, measured and compared](/blog/hcaptcha-vs-recaptcha-vs-turnstile)
 
-hCaptcha vs reCAPTCHA vs Cloudflare Turnstile: how each widget works, token lifetime, siteverify requests, free tiers and what changes on your server.
+What each widget adds to your page in our test, who sees a puzzle, free plans, scores, token lifetime and which one to pick.
 
 ## [reCAPTCHA alternatives worth a look](/blog/recaptcha-alternatives)
 
