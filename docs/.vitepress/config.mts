@@ -254,6 +254,10 @@ export default defineConfig({
               text: 'Verifying you are human',
               link: '/blog/verifying-you-are-human',
             },
+            {
+              text: 'Error 1015: rate limited',
+              link: '/blog/cloudflare-error-1015',
+            },
             { text: 'The __cf_bm cookie', link: '/blog/cf-bm-cookie' },
             {
               text: 'Turnstile pricing',
