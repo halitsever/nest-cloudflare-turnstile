@@ -48,9 +48,13 @@ Seeing "Please unblock challenges.cloudflare.com to proceed"? Test your browser 
 
 What Cloudflare does while a page says verifying you are human, why it may think you are a bot, what causes a verification loop and what site owners can change.
 
-## [The \_\_cf_bm cookie: what Cloudflare stores and for how long](/blog/cf-bm-cookie)
+## [Error 1015: you are being rate limited](/blog/cloudflare-error-1015)
 
-Cloudflare sets __cf_bm for its bot products. What the value holds, why it lasts 30 minutes, consent, and why Firefox rejects it for invalid domain.
+Error 1015 means a website is limiting how fast you can load it. How long the block lasts, what to do now, and how to fix the rule if the site is yours.
+
+## [The \_\_cf_bm cookie: what it does and how to read its value](/blog/cf-bm-cookie)
+
+What the Cloudflare \_\_cf_bm cookie does, how its value is built and when it expires, with a reader that shows the time inside one.
 
 ## [How much Cloudflare Turnstile costs, and what Enterprise adds](/blog/cloudflare-turnstile-pricing)
 

@@ -103,6 +103,6 @@ Not computed. Bot Management did not evaluate the request, for example because a
 ## Related posts
 
 - [Bot Fight Mode, Super Bot Fight Mode and Turnstile compared](/blog/cloudflare-bot-fight-mode)
-- [The \_\_cf_bm cookie: what Cloudflare stores and for how long](/blog/cf-bm-cookie)
+- [The \_\_cf_bm cookie: what it does and how to read its value](/blog/cf-bm-cookie)
 - [What happens while Cloudflare is verifying you are human](/blog/verifying-you-are-human)
 - [All posts](/blog/)

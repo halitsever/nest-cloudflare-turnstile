@@ -1,10 +1,10 @@
 ---
-title: '__cf_bm Cookie: What It Is, Consent, and the Invalid Domain Error'
+title: '__cf_bm Cookie: What It Is, Value Format and Decoder'
 titleTemplate: false
-description: 'Cloudflare sets __cf_bm for its bot products. What the value holds, why it lasts 30 minutes, consent, and why Firefox rejects it for invalid domain.'
-headline: 'The __cf_bm cookie: what Cloudflare stores and for how long'
+description: 'What the Cloudflare __cf_bm cookie does, how its value is built and when it expires. Paste one to read its timestamp, or fix the invalid domain warning.'
+headline: 'The __cf_bm cookie: what it does and how to read its value'
 date: '2026-11-28'
-updated: '2026-12-10'
+updated: '2026-12-27'
 keyword: '__cf_bm'
 faq:
   [
@@ -13,12 +13,16 @@ faq:
       'a': "It is a Cloudflare cookie for its bot products. Sites that use Bot Management or Bot Fight Mode get it set on visitors' browsers so Cloudflare can compute a reliable bot score across a visitor's requests.",
     },
     {
+      'q': 'Can I decode the __cf_bm cookie value?',
+      'a': 'Only the time. The value has four parts joined by dashes, and the second is the Unix time when the cookie was set. The rest is encrypted, and Cloudflare says only it can decrypt it.',
+    },
+    {
       'q': 'Does __cf_bm need consent under cookie rules?',
       'a': "Cloudflare's cookie page says all its listed cookies are strictly necessary for the services customers request, and encourages customers to disclose them. Whether your banner must list it depends on your jurisdiction, so check with whoever handles your privacy policy.",
     },
     {
       'q': 'How long does the __cf_bm cookie last?',
-      'a': 'It expires after 30 minutes of continuous inactivity. Responses seen on 28 November and 10 December 2026 set it with an Expires time 30 minutes ahead.',
+      'a': 'It expires after 30 minutes of continuous inactivity. Responses seen between 28 November and 27 December 2026 set it with an Expires time 30 minutes ahead.',
     },
     {
       'q': 'Why does Firefox say Cookie __cf_bm has been rejected for invalid domain?',
@@ -27,11 +31,15 @@ faq:
   ]
 ---
 
-# The \_\_cf_bm cookie: what Cloudflare stores and for how long
+# The \_\_cf_bm cookie: what it does and how to read its value
 
-<p class="post-meta">By <a href="https://halit.org">Halit Sever</a> · <time datetime="2026-11-28">28 November 2026</time> · Updated <time datetime="2026-12-10">10 December 2026</time></p>
+<p class="post-meta">By <a href="https://halit.org">Halit Sever</a> · <time datetime="2026-11-28">28 November 2026</time> · Updated <time datetime="2026-12-27">27 December 2026</time></p>
 
-<p class="lead"><code>__cf_bm</code> is the cookie Cloudflare sets for its bot products, Bot Management and Bot Fight Mode. It lives 30 minutes, its contents are encrypted apart from a timestamp, and a separate one is made for every site, so it does not follow you across the web. Cloudflare classes it as strictly necessary. Here is what Cloudflare documents about it, what a real response looks like, and why Firefox sometimes logs that it was rejected for an invalid domain.</p>
+<p class="lead"><code>__cf_bm</code> is the cookie Cloudflare sets for its bot products, Bot Management and Bot Fight Mode. It lives 30 minutes, its contents are encrypted apart from a timestamp, and a separate one is made for every site, so it does not follow you across the web. Cloudflare classes it as strictly necessary. Paste a value below to see when it was set and when it runs out.</p>
+
+<CfBmReader />
+
+The reader runs in your browser and sends nothing anywhere. To copy a value, open your browser's developer tools, go to **Application** (Chrome) or **Storage** (Firefox), then **Cookies**, and pick the site.
 
 ## Who sets it
 
@@ -39,7 +47,31 @@ Cloudflare's [cookie reference](https://developers.cloudflare.com/fundamentals/r
 
 A site using Turnstile alone does not need it. Turnstile is a widget on a page, and it works on sites that do not run through Cloudflare's network at all.
 
-## What a real one looks like
+## The value format
+
+```text
+<43 characters>-<Unix time>.<fraction>-1.0.1.1-<encrypted data>
+```
+
+| Part | Example              | What it tells you                                          |
+| ---- | -------------------- | ---------------------------------------------------------- |
+| 1    | `9PZfB1qa…`          | Nothing readable                                           |
+| 2    | `1798392578.5890462` | When the cookie was set, in seconds since 1970             |
+| 3    | `1.0.1.1`            | The same in every value we saw, so it looks like a version |
+| 4    | `i06qOv2z…`          | Encrypted. Cloudflare says only it can decrypt this        |
+
+Cloudflare doesn't document this layout; it comes from looking at real responses. On 27 December 2026 we requested the home pages of npmjs.com, udemy.com, zoominfo.com, vimeo.com, canva.com and hub.docker.com, plus registry.npmjs.org. All seven sent the same four parts, with a time that matched the request to the second or two. Since it isn't documented, it can change, so don't build anything on it.
+
+To read the time in JavaScript:
+
+```js
+const time = Number(value.match(/-(\d{10})(?:\.\d+)?-/)?.[1]);
+new Date(time * 1000).toISOString();
+```
+
+`_cfuvid`, the cookie for Cloudflare's rate limiting rules, has the same four parts.
+
+## What a real response looks like
 
 A `curl` request to `https://www.cloudflare.com/` with a browser User-Agent on 10 December 2026 returned this header (value shortened):
 
@@ -83,7 +115,7 @@ Yes. Cloudflare documents a `bm_cookie_enabled` field in the Bot Management API 
 | -------------- | ---------------------------------------- | ----------------------------------------------------------------------------------------------------- |
 | `cf_clearance` | Challenge pages, Turnstile pre-clearance | Proof that the visitor passed a challenge ([verifying you are human](/blog/verifying-you-are-human)). |
 | `__cfseq`      | Bot Management sequence rules            | Order and timing of requests.                                                                         |
-| `_cfuvid`      | Rate limiting rules                      | Telling apart visitors behind one IP address.                                                         |
+| `_cfuvid`      | Rate limiting rules                      | Telling apart visitors behind one IP address ([error 1015](/blog/cloudflare-error-1015)).             |
 | `__cflb`       | Load Balancer session affinity           | Sending a visitor back to the same origin.                                                            |
 
 ## Cookie “\_\_cf_bm” has been rejected for invalid domain
@@ -123,13 +155,17 @@ Checked against Vite 8.3.5 behind the same test: `cookieDomainRewrite: ''` remov
 
 It is a Cloudflare cookie for its bot products. Sites that use Bot Management or Bot Fight Mode get it set on visitors' browsers so Cloudflare can compute a reliable bot score across a visitor's requests.
 
+### Can I decode the \_\_cf_bm cookie value?
+
+Only the time. The value has four parts joined by dashes, and the second is the Unix time when the cookie was set. The rest is encrypted, and Cloudflare says only it can decrypt it.
+
 ### Does \_\_cf_bm need consent under cookie rules?
 
 Cloudflare's cookie page says all its listed cookies are strictly necessary for the services customers request, and encourages customers to disclose them. Whether your banner must list it depends on your jurisdiction, so check with whoever handles your privacy policy.
 
 ### How long does the \_\_cf_bm cookie last?
 
-It expires after 30 minutes of continuous inactivity. Responses seen on 28 November and 10 December 2026 set it with an Expires time 30 minutes ahead.
+It expires after 30 minutes of continuous inactivity. Responses seen between 28 November and 27 December 2026 set it with an Expires time 30 minutes ahead.
 
 ### Why does Firefox say Cookie \_\_cf_bm has been rejected for invalid domain?
 
@@ -137,6 +173,7 @@ The response came from a Cloudflare site through a different host, usually a dev
 
 ## Related posts
 
+- [Error 1015: you are being rate limited](/blog/cloudflare-error-1015)
 - [How Cloudflare scores requests from bot to human](/blog/cloudflare-bot-score)
 - [Bot Fight Mode, Super Bot Fight Mode and Turnstile compared](/blog/cloudflare-bot-fight-mode)
 - [What happens while Cloudflare is verifying you are human](/blog/verifying-you-are-human)
