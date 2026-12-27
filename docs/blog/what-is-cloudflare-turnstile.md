@@ -87,7 +87,7 @@ No. Cloudflare says Turnstile can be embedded into any website without sending t
 
 ## Related posts
 
-- [hCaptcha, reCAPTCHA and Turnstile compared](/blog/hcaptcha-vs-recaptcha-vs-turnstile)
+- [hCaptcha vs reCAPTCHA vs Turnstile, measured and compared](/blog/hcaptcha-vs-recaptcha-vs-turnstile)
 - [Setting up the Turnstile widget in the page](/blog/turnstile-widget-options)
 - [Captcha checks belong on the server](/blog/verify-captcha-server-side)
 - [All posts](/blog/)
