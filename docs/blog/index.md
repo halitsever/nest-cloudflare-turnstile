@@ -48,6 +48,10 @@ Seeing "Please unblock challenges.cloudflare.com to proceed"? Test your browser 
 
 What Cloudflare does while a page says verifying you are human, why it may think you are a bot, what causes a verification loop and what site owners can change.
 
+## [Too many redirects: find the loop and fix it](/blog/too-many-redirects)
+
+Too many redirects means two rules send your browser in a circle. Clear one cookie as a visitor, or paste one command as the owner and see which rule is wrong.
+
 ## [Error 522: connection timed out](/blog/cloudflare-error-522)
 
 Error 522 means Cloudflare got no answer from the website's server. What visitors can do, and one command that shows site owners where the connection stops.

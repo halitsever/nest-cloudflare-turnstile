@@ -5,6 +5,7 @@ import CfBmReader from './components/CfBmReader.vue';
 import ChallengeCheck from './components/ChallengeCheck.vue';
 import HomePage from './components/HomePage.vue';
 import NotFound from './components/NotFound.vue';
+import RedirectLoop from './components/RedirectLoop.vue';
 import TurnstileDemo from './components/TurnstileDemo.vue';
 import './style.css';
 
@@ -29,6 +30,7 @@ export default {
     app.component('CfBmReader', CfBmReader);
     app.component('ChallengeCheck', ChallengeCheck);
     app.component('HomePage', HomePage);
+    app.component('RedirectLoop', RedirectLoop);
     app.component('TurnstileDemo', TurnstileDemo);
   },
 } satisfies Theme;

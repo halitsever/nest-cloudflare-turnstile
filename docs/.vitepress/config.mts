@@ -259,6 +259,10 @@ export default defineConfig({
               link: '/blog/cloudflare-error-1015',
             },
             {
+              text: 'Too many redirects',
+              link: '/blog/too-many-redirects',
+            },
+            {
               text: 'Error 522: timed out',
               link: '/blog/cloudflare-error-522',
             },
