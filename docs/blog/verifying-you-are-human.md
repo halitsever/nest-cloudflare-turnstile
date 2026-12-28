@@ -115,4 +115,5 @@ Cloudflare's docs list a high threat score for your IP, poor IP reputation (comm
 - [Please unblock challenges.cloudflare.com to proceed: how to fix it](/blog/unblock-challenges-cloudflare-com)
 - [How Cloudflare scores requests from bot to human](/blog/cloudflare-bot-score)
 - [Bot Fight Mode, Super Bot Fight Mode and Turnstile compared](/blog/cloudflare-bot-fight-mode)
+- [Error 522: connection timed out](/blog/cloudflare-error-522)
 - [All posts](/blog/)
