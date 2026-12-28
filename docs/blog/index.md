@@ -48,6 +48,10 @@ Seeing "Please unblock challenges.cloudflare.com to proceed"? Test your browser 
 
 What Cloudflare does while a page says verifying you are human, why it may think you are a bot, what causes a verification loop and what site owners can change.
 
+## [Error 522: connection timed out](/blog/cloudflare-error-522)
+
+Error 522 means Cloudflare got no answer from the website's server. What visitors can do, and one command that shows site owners where the connection stops.
+
 ## [Error 1015: you are being rate limited](/blog/cloudflare-error-1015)
 
 Error 1015 means a website is limiting how fast you can load it. How long the block lasts, what to do now, and how to fix the rule if the site is yours.

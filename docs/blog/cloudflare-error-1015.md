@@ -142,4 +142,5 @@ Not if the limit counts your IP address, which is the only option on Cloudflare'
 - [Please unblock challenges.cloudflare.com to proceed: how to fix it](/blog/unblock-challenges-cloudflare-com)
 - [What happens while Cloudflare is verifying you are human](/blog/verifying-you-are-human)
 - [Bot Fight Mode, Super Bot Fight Mode and Turnstile compared](/blog/cloudflare-bot-fight-mode)
+- [Error 522: connection timed out](/blog/cloudflare-error-522)
 - [All posts](/blog/)

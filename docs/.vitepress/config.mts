@@ -258,6 +258,10 @@ export default defineConfig({
               text: 'Error 1015: rate limited',
               link: '/blog/cloudflare-error-1015',
             },
+            {
+              text: 'Error 522: timed out',
+              link: '/blog/cloudflare-error-522',
+            },
             { text: 'The __cf_bm cookie', link: '/blog/cf-bm-cookie' },
             {
               text: 'Turnstile pricing',
