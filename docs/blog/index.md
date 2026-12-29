@@ -52,6 +52,10 @@ What Cloudflare does while a page says verifying you are human, why it may think
 
 Too many redirects means two rules send your browser in a circle. Clear one cookie as a visitor, or paste one command as the owner and see which rule is wrong.
 
+## [chrome://net-internals: clear the DNS cache and more](/blog/chrome-net-internals)
+
+Open chrome://net-internals/#dns to clear Chrome's DNS cache. We recorded why that alone often changes nothing, and which button you need for your problem.
+
 ## [Error 521: web server is down](/blog/cloudflare-error-521)
 
 Error 521 means the website's server refused Cloudflare. What visitors can do, and a check for site owners that reads the open ports and names the cause.
