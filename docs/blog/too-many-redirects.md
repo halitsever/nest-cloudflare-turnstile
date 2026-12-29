@@ -123,6 +123,7 @@ In Flexible mode Cloudflare talks to your server over HTTP. If the server redire
 
 ## Related posts
 
+- [Error 521: web server is down](/blog/cloudflare-error-521)
 - [Error 522: connection timed out](/blog/cloudflare-error-522)
 - [Error 1015: you are being rate limited](/blog/cloudflare-error-1015)
 - [Please unblock challenges.cloudflare.com to proceed](/blog/unblock-challenges-cloudflare-com)

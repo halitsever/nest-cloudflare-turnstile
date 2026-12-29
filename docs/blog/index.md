@@ -52,6 +52,10 @@ What Cloudflare does while a page says verifying you are human, why it may think
 
 Too many redirects means two rules send your browser in a circle. Clear one cookie as a visitor, or paste one command as the owner and see which rule is wrong.
 
+## [Error 521: web server is down](/blog/cloudflare-error-521)
+
+Error 521 means the website's server refused Cloudflare. What visitors can do, and a check for site owners that reads the open ports and names the cause.
+
 ## [Error 522: connection timed out](/blog/cloudflare-error-522)
 
 Error 522 means Cloudflare got no answer from the website's server. What visitors can do, and one command that shows site owners where the connection stops.

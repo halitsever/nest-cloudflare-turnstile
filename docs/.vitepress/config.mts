@@ -263,6 +263,10 @@ export default defineConfig({
               link: '/blog/too-many-redirects',
             },
             {
+              text: 'Error 521: server is down',
+              link: '/blog/cloudflare-error-521',
+            },
+            {
               text: 'Error 522: timed out',
               link: '/blog/cloudflare-error-522',
             },
