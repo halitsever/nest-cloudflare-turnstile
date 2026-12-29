@@ -263,6 +263,10 @@ export default defineConfig({
               link: '/blog/too-many-redirects',
             },
             {
+              text: 'Chrome net internals',
+              link: '/blog/chrome-net-internals',
+            },
+            {
               text: 'Error 521: server is down',
               link: '/blog/cloudflare-error-521',
             },

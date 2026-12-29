@@ -4,6 +4,7 @@ import { h } from 'vue';
 import CfBmReader from './components/CfBmReader.vue';
 import ChallengeCheck from './components/ChallengeCheck.vue';
 import HomePage from './components/HomePage.vue';
+import NetInternals from './components/NetInternals.vue';
 import NotFound from './components/NotFound.vue';
 import PortCheck from './components/PortCheck.vue';
 import RedirectLoop from './components/RedirectLoop.vue';
@@ -31,6 +32,7 @@ export default {
     app.component('CfBmReader', CfBmReader);
     app.component('ChallengeCheck', ChallengeCheck);
     app.component('HomePage', HomePage);
+    app.component('NetInternals', NetInternals);
     app.component('PortCheck', PortCheck);
     app.component('RedirectLoop', RedirectLoop);
     app.component('TurnstileDemo', TurnstileDemo);
