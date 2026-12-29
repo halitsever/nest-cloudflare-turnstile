@@ -267,6 +267,10 @@ export default defineConfig({
               link: '/blog/chrome-net-internals',
             },
             {
+              text: '503 error',
+              link: '/blog/503-error',
+            },
+            {
               text: 'Error 521: server is down',
               link: '/blog/cloudflare-error-521',
             },
