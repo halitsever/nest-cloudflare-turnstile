@@ -1,7 +1,5 @@
 <p align="center">
-  <img src="./docs/public/logo.svg" height="80" alt="nest-cloudflare-turnstile logo" />
-  <br />
-  <img src="https://halitsever-api.vercel.app/api/repo-title?title=Cloudflare%20Turnstile%20NestJS" alt="Cloudflare Turnstile NestJS" />
+  <img src="./assets/readme-banner.webp" width="100%" alt="Cloudflare Turnstile captcha guard for NestJS" />
 </p>
 
 <p align="center">
