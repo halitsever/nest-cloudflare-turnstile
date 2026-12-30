@@ -1,10 +1,10 @@
 ---
-title: 'Testing Cloudflare Turnstile with Test Keys'
+title: 'Cloudflare Turnstile Test Keys: Site Keys and Secrets'
 titleTemplate: false
-description: 'Use Cloudflare Turnstile test keys to build and test a form locally: site keys that pass, fail or force a challenge, test secrets and the NestJS test stub.'
-headline: "A Turnstile tutorial with Cloudflare's test keys"
+description: 'All Cloudflare Turnstile test keys for localhost and CI: pick a case, copy the site key and secret, and see what siteverify really answered to each pair.'
+headline: 'Turnstile test keys, and what each pair answers'
 date: '2026-11-28'
-keyword: 'cloudflare turnstile tutorial'
+keyword: 'turnstile test keys'
 faq:
   [
     {
@@ -22,13 +22,17 @@ faq:
   ]
 ---
 
-# A Turnstile tutorial with Cloudflare's test keys
+# Turnstile test keys, and what each pair answers
 
-<p class="post-meta">By <a href="https://halit.org">Halit Sever</a> · <time datetime="2026-11-28">28 November 2026</time></p>
+<p class="post-meta">By <a href="https://halit.org">Halit Sever</a> · <time datetime="2026-11-28">28 November 2026</time>, updated <time datetime="2026-12-30">30 December 2026</time></p>
 
-<p class="lead">You can build and test a Turnstile form without creating a widget in the Cloudflare dashboard. Cloudflare publishes test site keys and secret keys that give fixed answers on any domain, localhost included. This tutorial pairs them with a NestJS backend.</p>
+<p class="lead">To test Turnstile on localhost, use the site key <code>1x00000000000000000000AA</code> with the secret <code>1x0000000000000000000000000000000AA</code>. Both are public keys from Cloudflare, they work on any domain and always pass. For the other cases, pick one here and copy the pair.</p>
 
-## The test keys
+<TestKeys />
+
+The answers are the ones Cloudflare's siteverify API gave us on 30 December 2026. You can see the widget itself in the [Turnstile demo](/demo/).
+
+## All test keys
 
 Site keys go in the browser:
 
@@ -48,9 +52,43 @@ Secret keys go on the server:
 | `2x0000000000000000000000000000000AA` | Always fails                                 |
 | `3x0000000000000000000000000000000AA` | Token already spent (`timeout-or-duplicate`) |
 
-Test site keys produce the dummy token `XXXX.DUMMY.TOKEN.XXXX`. Test secrets accept only that token, and production secrets reject it. A passing test result reports `example.com` as the hostname and has no `action` or `cdata` ([Cloudflare testing docs](https://developers.cloudflare.com/turnstile/troubleshooting/testing/)).
+Test site keys always make the same dummy token, `XXXX.DUMMY.TOKEN.XXXX`, and production secrets refuse it. So change both keys together. A pass from a test secret reports `example.com` as the hostname and has no `action` or `cdata` ([Cloudflare testing docs](https://developers.cloudflare.com/turnstile/troubleshooting/testing/)).
 
-## Step 1: the form
+## A test secret in production lets everyone in
+
+Cloudflare's docs say that test secrets accept only the dummy token. When we tried it, the passing secret accepted any text:
+
+```bash
+curl -s https://challenges.cloudflare.com/turnstile/v0/siteverify \
+  -d 'secret=1x0000000000000000000000000000000AA' \
+  -d 'response=something-else'
+```
+
+```json
+{
+  "challenge_ts": "2026-12-30T05:32:44.041Z",
+  "error-codes": [],
+  "hostname": "example.com",
+  "metadata": { "result_with_testing_key": true },
+  "success": true
+}
+```
+
+Only an empty token failed, with `missing-input-response`. A bot that sends any word in the token field would get through a live site that still runs on this secret. To catch it, look for `metadata.result_with_testing_key` in the answer and refuse it in production. The other two secrets are strict in the same way: `2x…` refuses every token and `3x…` calls every token a duplicate.
+
+## Test keys with Playwright, Cypress and Selenium
+
+Turnstile treats automated browsers as bots, so a real site key makes these tests fail at random. With a test key the widget gives the same result each time. We loaded the [demo page](/demo/) in headless Chrome with Playwright and got the dummy token from the `1x…AA` key and an error from the `2x…AB` key.
+
+Wait for the hidden field before you submit the form:
+
+```ts
+await page.goto('http://localhost:3000/login');
+await expect(page.locator('[name="cf-turnstile-response"]')).toHaveValue(/.+/);
+await page.getByRole('button', { name: 'Log in' }).click();
+```
+
+## A full example: the form
 
 ```html
 <script
@@ -68,7 +106,7 @@ Test site keys produce the dummy token `XXXX.DUMMY.TOKEN.XXXX`. Test secrets acc
 
 Open the page on `localhost`. The widget passes at once and adds a hidden `cf-turnstile-response` field holding the dummy token. Production site keys would refuse `localhost` with error 110200 unless you add it to the widget's hostnames.
 
-## Step 2: the NestJS backend
+## The NestJS backend
 
 ```bash
 npm install nest-cloudflare-turnstile
@@ -102,7 +140,7 @@ export class AuthController {
 
 Start the app with `TURNSTILE_SECRET_KEY=1x0000000000000000000000000000000AA` and submit the form. The guard sends the dummy token to Cloudflare's real siteverify endpoint, gets a pass, and the handler runs. The guard skips the hostname and action checks for results from test keys, because those never report real values (`metadata.result_with_testing_key` in the answer).
 
-## Step 3: test the failure paths
+## Test the failure paths
 
 Change one key at a time:
 
@@ -115,7 +153,7 @@ Change one key at a time:
 
 This checks the error handling end to end without any mocks. The [error handling page](/error-handling) shows how to replace those 400 responses with your own exceptions.
 
-## Step 4: unit tests without the network
+## Unit tests without the network
 
 For Jest or Vitest suites, swap the service for the stub the module ships:
 
@@ -136,11 +174,11 @@ const moduleRef = await Test.createTestingModule({ imports: [AppModule] })
 
 ## Before you ship
 
-- Swap both keys for real ones from the dashboard. The module logs a warning if a test secret runs with `NODE_ENV=production`, because every token would pass.
+- Swap both keys for real ones from the dashboard. The module logs a warning if a test secret runs with `NODE_ENV=production`, because every token passes.
 - Test hostname and action checks with real keys, since test results skip them.
 - Turn on [`verifySecretOnStartup`](/turnstile-options#verifysecretonstartup) to catch a wrong secret at boot.
 
-To see the three visible site keys side by side, open the [Turnstile demo](/demo/). A runnable app with test keys is in the repository's [basic example](https://github.com/halitsever/nest-cloudflare-turnstile/tree/main/examples/basic).
+A runnable app with test keys is in the repository's [basic example](https://github.com/halitsever/nest-cloudflare-turnstile/tree/main/examples/basic).
 
 ## FAQ
 

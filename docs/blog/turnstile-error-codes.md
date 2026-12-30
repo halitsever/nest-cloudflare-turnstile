@@ -111,5 +111,5 @@ The page's domain is not allowed for the site key. Add the hostname under Hostna
 
 - [How Cloudflare Turnstile tells people from bots](/blog/what-is-cloudflare-turnstile)
 - [Setting up the Turnstile widget in the page](/blog/turnstile-widget-options)
-- [A Turnstile tutorial with Cloudflare's test keys](/blog/turnstile-test-keys)
+- [Turnstile test keys, and what each pair answers](/blog/turnstile-test-keys)
 - [All posts](/blog/)

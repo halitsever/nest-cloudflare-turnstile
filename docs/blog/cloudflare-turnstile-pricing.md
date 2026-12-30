@@ -1,7 +1,7 @@
 ---
-title: 'Cloudflare Turnstile Pricing: Free Plan vs Enterprise'
+title: 'Cloudflare Turnstile Pricing: Free vs Enterprise Cost'
 titleTemplate: false
-description: 'Cloudflare Turnstile pricing: the free plan has no cap on challenges, 20 widgets and 10 hostnames per widget. What Enterprise adds and which limits matter.'
+description: 'Cloudflare Turnstile is free with no cap on checks, up to 20 widgets. Compare its cost with reCAPTCHA and hCaptcha for your traffic, and see Enterprise.'
 headline: 'How much Cloudflare Turnstile costs, and what Enterprise adds'
 date: '2026-11-28'
 keyword: 'cloudflare turnstile pricing'
@@ -24,13 +24,19 @@ faq:
 
 # How much Cloudflare Turnstile costs, and what Enterprise adds
 
-<p class="post-meta">By <a href="https://halit.org">Halit Sever</a> · <time datetime="2026-11-28">28 November 2026</time></p>
+<p class="post-meta">By <a href="https://halit.org">Halit Sever</a> · <time datetime="2026-11-28">28 November 2026</time>, updated <time datetime="2026-12-30">30 December 2026</time></p>
 
-<p class="lead">Turnstile has two plans: Free and Enterprise. Free has no price and no cap on challenges; Enterprise has no public price and is sold through Cloudflare's sales team. For most sites the question is not cost but whether one of the free plan's limits gets in the way.</p>
+<p class="lead">Cloudflare Turnstile costs nothing on the free plan, no matter how many checks you run. The limits are 20 widgets per account and 10 hostnames per widget. Above that you need Enterprise, and its price is not public.</p>
+
+Enter your numbers to see whether you fit, and what the same traffic costs with reCAPTCHA and hCaptcha:
+
+<CaptchaCost />
+
+Prices are from the public pages of [Turnstile](https://developers.cloudflare.com/turnstile/plans/), [reCAPTCHA](https://docs.cloud.google.com/recaptcha/docs/compare-tiers) and [hCaptcha](https://www.hcaptcha.com/pricing), read on 30 December 2026, without tax. Google now sells reCAPTCHA under the name Google Cloud Fraud Defense. A check is one verified token, which each company calls by a different name.
 
 ## The two plans side by side
 
-From Cloudflare's [Turnstile plans page](https://developers.cloudflare.com/turnstile/plans/), as published on 28 November 2026:
+From Cloudflare's [Turnstile plans page](https://developers.cloudflare.com/turnstile/plans/), as published on 30 December 2026:
 
 |                                                    | Free                 | Enterprise           |
 | -------------------------------------------------- | -------------------- | -------------------- |
@@ -41,6 +47,7 @@ From Cloudflare's [Turnstile plans page](https://developers.cloudflare.com/turns
 | Hostnames                                          | 10 per widget        | Up to 200 per widget |
 | Widget for any hostname (none preconfigured)       | No                   | Yes                  |
 | Analytics lookback                                 | 7 days               | 30 days              |
+| Works in mainland China                            | No                   | Yes                  |
 | Pre-clearance                                      | Yes                  | Yes                  |
 | Ephemeral IDs                                      | No                   | Yes                  |
 | Remove Cloudflare branding                         | No                   | Yes                  |
@@ -51,7 +58,7 @@ Cloudflare adds that widgets and settings carry over on an upgrade, that custome
 
 ## What "free" covers in practice
 
-- **No per-request fee.** Every page load, every widget render and every siteverify call from your server is included. That differs from reCAPTCHA, whose free Essentials tier counts assessments ([Turnstile vs reCAPTCHA](/blog/cloudflare-turnstile-vs-recaptcha) has the numbers).
+- **No per-request fee.** Every page load, every widget render and every siteverify call from your server is included. reCAPTCHA counts assessments and is free up to 10,000 a month ([Turnstile vs reCAPTCHA](/blog/cloudflare-turnstile-vs-recaptcha) compares the two).
 - **No Cloudflare account plan needed.** You need a Cloudflare account to create a widget, but your domain does not have to use Cloudflare DNS or its CDN.
 - **Production use.** Cloudflare lists "most production applications" among the free plan's fits, next to personal sites and testing.
 
@@ -63,6 +70,8 @@ Cloudflare adds that widgets and settings carry over on an upgrade, that custome
 
 **7 days of analytics.** Export or note what you need if you compare weeks.
 
+**No service in China.** Cloudflare lists Turnstile in China as Enterprise only. If you have visitors there, ask sales before you put the widget on a login form.
+
 **No Ephemeral IDs.** On Enterprise, siteverify can return a short-lived device ID that stays the same when an attacker changes IP addresses, useful for rate limits. The guard exposes it as `result.metadata.ephemeral_id` when present ([Ephemeral IDs](/advanced#ephemeral-ids)). On the free plan, rate-limit by IP address or account instead.
 
 ## Costs that are not Turnstile's
@@ -71,9 +80,20 @@ Cloudflare adds that widgets and settings carry over on an upgrade, that custome
 - **Testing.** Cloudflare's test site keys and secrets always pass or always fail and cost nothing, which keeps CI away from real widgets ([test keys](/blog/turnstile-test-keys)).
 - **Bot Management.** Cloudflare's other bot products are priced separately. [Bot Fight Mode](/blog/cloudflare-bot-fight-mode) is free, Super Bot Fight Mode comes with Pro and higher plans, and Bot Management is an Enterprise add-on. None of them is required for Turnstile.
 
-## When Enterprise is worth asking about
+## How much is Turnstile Enterprise?
 
-From the table, the cases are specific: more than 20 widgets or 10 hostnames per widget, a multi-tenant app on customers' own domains, a need for device-level signals (Ephemeral IDs), white-label widgets, or longer analytics. If none of these apply, the free plan is the whole product.
+Cloudflare gives no number, only a sales contact. Before you ask, count your widgets and hostnames and note your monthly checks, because the first two decide whether you need Enterprise at all. Ask also if Ephemeral IDs and a widget without the Cloudflare logo are part of the offer.
+
+These are the reasons to ask:
+
+- more than 20 widgets, or more than 200 hostnames in total
+- customers who use your app on their own domains
+- visitors in China
+- a device signal that survives an IP change (Ephemeral IDs)
+- a widget without Cloudflare branding
+- 30 days of analytics
+
+If none of these fits you, the free plan is all you need.
 
 ## FAQ
 

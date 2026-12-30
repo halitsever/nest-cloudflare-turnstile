@@ -1,6 +1,7 @@
 import DefaultTheme from 'vitepress/theme-without-fonts';
 import { withBase, type Theme } from 'vitepress';
 import { h } from 'vue';
+import CaptchaCost from './components/CaptchaCost.vue';
 import CfBmReader from './components/CfBmReader.vue';
 import ChallengeCheck from './components/ChallengeCheck.vue';
 import HomePage from './components/HomePage.vue';
@@ -9,6 +10,7 @@ import NetInternals from './components/NetInternals.vue';
 import NotFound from './components/NotFound.vue';
 import PortCheck from './components/PortCheck.vue';
 import RedirectLoop from './components/RedirectLoop.vue';
+import TestKeys from './components/TestKeys.vue';
 import TurnstileDemo from './components/TurnstileDemo.vue';
 import './style.css';
 
@@ -30,6 +32,7 @@ export default {
       'not-found': () => h(NotFound),
     }),
   enhanceApp({ app }) {
+    app.component('CaptchaCost', CaptchaCost);
     app.component('CfBmReader', CfBmReader);
     app.component('ChallengeCheck', ChallengeCheck);
     app.component('HomePage', HomePage);
@@ -37,6 +40,7 @@ export default {
     app.component('NetInternals', NetInternals);
     app.component('PortCheck', PortCheck);
     app.component('RedirectLoop', RedirectLoop);
+    app.component('TestKeys', TestKeys);
     app.component('TurnstileDemo', TurnstileDemo);
   },
 } satisfies Theme;

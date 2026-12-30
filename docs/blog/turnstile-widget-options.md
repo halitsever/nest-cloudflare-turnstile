@@ -135,5 +135,5 @@ Use a Managed widget with data-appearance set to interaction-only. It stays hidd
 
 - [How Cloudflare Turnstile tells people from bots](/blog/what-is-cloudflare-turnstile)
 - [Turnstile error codes, from 600010 to timeout-or-duplicate](/blog/turnstile-error-codes)
-- [A Turnstile tutorial with Cloudflare's test keys](/blog/turnstile-test-keys)
+- [Turnstile test keys, and what each pair answers](/blog/turnstile-test-keys)
 - [All posts](/blog/)

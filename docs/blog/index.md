@@ -32,9 +32,9 @@ Cloudflare Turnstile vs Google reCAPTCHA: challenges, scores, token lifetime, fr
 
 Every Cloudflare Turnstile widget option: size, theme, appearance, execution, language, retry, action and cdata, with data attributes and render() names.
 
-## [A Turnstile tutorial with Cloudflare's test keys](/blog/turnstile-test-keys)
+## [Turnstile test keys, and what each pair answers](/blog/turnstile-test-keys)
 
-Use Cloudflare Turnstile test keys to build and test a form locally: site keys that pass, fail or force a challenge, test secrets and the NestJS test stub.
+All Cloudflare Turnstile test keys for localhost and CI: pick a case, copy the site key and secret, and see what siteverify really answered to each pair.
 
 ## [Captcha checks belong on the server](/blog/verify-captcha-server-side)
 
@@ -78,7 +78,7 @@ What the Cloudflare \_\_cf_bm cookie does, how its value is built and when it ex
 
 ## [How much Cloudflare Turnstile costs, and what Enterprise adds](/blog/cloudflare-turnstile-pricing)
 
-Cloudflare Turnstile pricing: the free plan has no cap on challenges, 20 widgets and 10 hostnames per widget. What Enterprise adds and which limits matter.
+Cloudflare Turnstile is free with no cap on checks, up to 20 widgets. Compare its cost with reCAPTCHA and hCaptcha for your traffic, and see Enterprise.
 
 ## [Bot Fight Mode, Super Bot Fight Mode and Turnstile compared](/blog/cloudflare-bot-fight-mode)
 
