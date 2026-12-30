@@ -36,6 +36,19 @@ const container = ref<HTMLElement | null>(null);
 
 const key = computed(() => keys.find((k) => k.id === keyId.value)!);
 
+/** The HTML for exactly what is on screen; defaults are left out. */
+const markup = computed(() =>
+  [
+    '<div',
+    '  class="cf-turnstile"',
+    `  data-sitekey="${key.value.sitekey}"`,
+    ...(theme.value === 'auto' ? [] : [`  data-theme="${theme.value}"`]),
+    ...(size.value === 'normal' ? [] : [`  data-size="${size.value}"`]),
+    '  data-action="login"',
+    '></div>',
+  ].join('\n'),
+);
+
 let widgetId: string | undefined;
 let api: any;
 
@@ -120,7 +133,7 @@ const verdict = computed(() => {
       return {
         tone: 'ok',
         title: 'The guard lets the request through',
-        text: `Siteverify accepts the dummy token for the test secret ${key.value.secret}. The guard skips the hostname and action checks because the result comes from a test key, and the handler runs.`,
+        text: `Siteverify accepts the token for the test secret ${key.value.secret}. The guard skips the hostname and action checks because the result comes from a test key, and the handler runs.`,
       };
     case 'failed':
       return {
@@ -213,10 +226,32 @@ const verdict = computed(() => {
         <p>{{ verdict.text }}</p>
       </div>
     </div>
+    <p class="ts-label ts-code">HTML for this widget</p>
+    <pre><code>{{ markup }}</code></pre>
   </div>
 </template>
 
 <style scoped>
+.ts-code {
+  margin: 20px 0 0;
+}
+
+pre {
+  margin: 6px 0 0;
+  padding: 12px 14px;
+  border-radius: 6px;
+  background: #16181d;
+  color: #d7dae0;
+  font-size: 13px;
+  line-height: 1.6;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+pre code {
+  color: inherit;
+}
+
 .ts-demo {
   margin: 24px 0;
   padding: 20px;

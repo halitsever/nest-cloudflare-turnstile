@@ -1,20 +1,20 @@
 ---
-title: Cloudflare Turnstile Demo with Test Keys
+title: 'Cloudflare Turnstile Demo: Try the Live Widget'
 titleTemplate: false
-description: 'A live Cloudflare Turnstile demo with test site keys that pass, fail or force a challenge, the token it returns and the NestJS guard code that verifies it.'
+description: 'A live Cloudflare Turnstile demo: make the widget pass, fail or ask for a click, change theme and size, see the token and copy the HTML for what you picked.'
 aside: false
 faq:
   - q: Does this demo send my data to a server?
     a: No. The page only loads the Turnstile widget from Cloudflare with a public test site key and shows the token in the page. Nothing is posted to a backend.
   - q: Why is the token always the same?
-    a: Cloudflare's test site keys always produce the dummy token XXXX.DUMMY.TOKEN.XXXX. Only test secret keys accept it, and production secret keys reject it.
+    a: Cloudflare's test site keys always produce the dummy token XXXX.DUMMY.TOKEN.XXXX. Production secret keys reject it. The test secret that always passes accepts any token at all.
   - q: Can I verify a Turnstile token in the browser?
     a: No. Verification needs your secret key, which must stay on the server. The browser only receives a token that your backend checks with Cloudflare's siteverify API.
 ---
 
-# Try the Turnstile widget, then see the NestJS guard
+# Cloudflare Turnstile demo: pass, fail or click
 
-This page runs the real Cloudflare Turnstile widget with Cloudflare's public test site keys. Pick a key, watch the widget, and see the token your form would send. Below it is the NestJS code that verifies that token on the server, which is the half of Turnstile a browser demo cannot do.
+This is the real Cloudflare Turnstile widget, running on Cloudflare's public test keys. Pick a result, change the theme or the size, and watch the token your form would send. The HTML under the widget changes with your choices.
 
 <TurnstileDemo />
 
@@ -100,7 +100,7 @@ Results from test keys report `example.com` as the hostname and carry no action,
 - [Get started](/get-started): install the package and protect your first route.
 - [Testing](/testing): test keys, `skipIf` and the service stub for unit tests.
 - [Error handling](/error-handling): every response and how to replace it.
-- [Testing Cloudflare Turnstile with test keys](/blog/turnstile-test-keys): a longer tutorial with the same keys.
+- [Turnstile test keys](/blog/turnstile-test-keys): every site key and secret, and what siteverify answers to each pair.
 - [Turnstile widget options](/blog/turnstile-widget-options): size, theme, appearance and callbacks.
 
 ## FAQ
@@ -111,7 +111,7 @@ No. The page only loads the Turnstile widget from Cloudflare with a public test 
 
 ### Why is the token always the same?
 
-Cloudflare's test site keys always produce the dummy token `XXXX.DUMMY.TOKEN.XXXX`. Only test secret keys accept it, and production secret keys reject it.
+Cloudflare's test site keys always produce the dummy token `XXXX.DUMMY.TOKEN.XXXX`. Production secret keys reject it. The test secret that always passes accepts any token at all.
 
 ### Can I verify a Turnstile token in the browser?
 

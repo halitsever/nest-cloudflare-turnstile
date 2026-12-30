@@ -239,7 +239,7 @@ export default defineConfig({
             },
             { text: 'Widget options', link: '/blog/turnstile-widget-options' },
             {
-              text: 'Testing with test keys',
+              text: 'Turnstile test keys',
               link: '/blog/turnstile-test-keys',
             },
             {
