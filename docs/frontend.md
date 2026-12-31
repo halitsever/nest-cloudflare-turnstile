@@ -1,15 +1,38 @@
 ---
-title: 'Frontend frameworks'
-description: 'Send Cloudflare Turnstile tokens to a NestJS backend from React, Next.js, Vue and Angular.'
+title: 'Cloudflare Turnstile in React, Vue, Angular, React Native'
+titleTemplate: false
+description: 'Add Cloudflare Turnstile to React, Next.js, Vue, Angular or React Native: which package to use, a form that sends the token, and how your backend checks it.'
 ---
 
-# Sending the token from React, Next.js, Vue and Angular
+# Add Cloudflare Turnstile to a React, Next.js, Vue, Angular or React Native app
+
+Install the Turnstile component for your framework, put it in the form and send its token to your backend with the request. The backend has to check the token with Cloudflare, because a widget on its own protects nothing.
+
+| Framework           | Package                                                                                                       | Latest           |
+| ------------------- | ------------------------------------------------------------------------------------------------------------- | ---------------- |
+| React, Next.js      | [@marsidev/react-turnstile](https://www.npmjs.com/package/@marsidev/react-turnstile)                          | 1.8.0, Dec 2026  |
+| Vue 3               | [vue-turnstile](https://www.npmjs.com/package/vue-turnstile)                                                  | 1.0.11, Aug 2024 |
+| Nuxt                | [@nuxtjs/turnstile](https://www.npmjs.com/package/@nuxtjs/turnstile)                                          | 1.1.3, May 2026  |
+| Angular 16 or later | [ngx-turnstile](https://www.npmjs.com/package/ngx-turnstile)                                                  | 1.0.0, Jul 2026  |
+| React Native        | [react-native-webview](https://www.npmjs.com/package/react-native-webview) and [your own page](#react-native) | 17.2.0, Dec 2026 |
+
+Versions are from npm on 31 December 2026. All of these packages come from the community or from other projects. Cloudflare [lists the web ones](https://developers.cloudflare.com/turnstile/community-resources/) and recommends `@marsidev/react-turnstile` for React.
+
+The examples send the token to a NestJS API that uses this package. With another backend the frontend code stays the same, and you [check the token yourself](./blog/verify-captcha-server-side).
+
+## How the token reaches the backend
 
 In a plain HTML form, the widget hands the token to the guard for you, as [Get started](./get-started#send-the-token-from-the-browser) shows. With a frontend framework, read the token from its Turnstile component and send it in the `cf-turnstile-response` header, which the guard reads by default.
 
 Cloudflare accepts each token once. Reset the widget after a request, so the next request gets a fresh token.
 
+While you develop, use Cloudflare's [test site key](./blog/turnstile-test-keys) `1x00000000000000000000AA`. It always passes and works on localhost.
+
 ## React
+
+```bash
+npm install @marsidev/react-turnstile
+```
 
 [@marsidev/react-turnstile](https://github.com/marsidev/react-turnstile) gives you the token through a ref:
 
@@ -68,6 +91,10 @@ The API then sees the Next.js server as the client. If you use [`remoteIp`](./tu
 
 ## Vue
 
+```bash
+npm install vue-turnstile
+```
+
 [vue-turnstile](https://github.com/ruigomeseu/vue-turnstile) binds the token with `v-model`:
 
 ```vue
@@ -99,9 +126,13 @@ async function logIn() {
 </template>
 ```
 
-To reset the widget, call the component's `reset()` method through a template ref.
+To reset the widget, call the component's `reset()` method through a template ref. A token lasts 5 minutes, and the `reset-interval` prop fetches a new one after the number of milliseconds you give it.
 
 ## Angular
+
+```bash
+npm install ngx-turnstile
+```
 
 [ngx-turnstile](https://github.com/verto-health/ngx-turnstile) emits the token from its `resolved` output:
 
@@ -140,3 +171,84 @@ export class LoginComponent {
 ```
 
 The component resets itself when its token expires and then emits `null`.
+
+In a reactive or template-driven form, import `NgxTurnstileFormsModule` too. Then `formControlName` or `ngModel` works on `<ngx-turnstile>`.
+
+## React Native
+
+Turnstile needs a browser, so it [does not run in a native app directly](https://developers.cloudflare.com/turnstile/get-started/mobile-implementation/). Put the widget on a small page on your own domain, open that page in a WebView and pass the token back to the app.
+
+The page, for example `https://example.com/turnstile.html`:
+
+```html
+<!doctype html>
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<script
+  src="https://challenges.cloudflare.com/turnstile/v0/api.js"
+  async
+  defer
+></script>
+<div
+  class="cf-turnstile"
+  data-sitekey="YOUR_SITE_KEY"
+  data-callback="sendToken"
+></div>
+<script>
+  function sendToken(token) {
+    window.ReactNativeWebView.postMessage(token);
+  }
+</script>
+```
+
+The screen in the app:
+
+```tsx
+import { useRef, useState } from 'react';
+import { Button, View } from 'react-native';
+import { WebView } from 'react-native-webview';
+
+export function LoginScreen({ email }: { email: string }) {
+  const webView = useRef<WebView>(null);
+  const [token, setToken] = useState('');
+
+  async function logIn() {
+    await fetch('https://api.example.com/auth/login', {
+      method: 'POST',
+      headers: {
+        'content-type': 'application/json',
+        'cf-turnstile-response': token,
+      },
+      body: JSON.stringify({ email }),
+    });
+    setToken('');
+    webView.current?.reload();
+  }
+
+  return (
+    <View>
+      <WebView
+        ref={webView}
+        source={{ uri: 'https://example.com/turnstile.html' }}
+        onMessage={(event) => setToken(event.nativeEvent.data)}
+        javaScriptEnabled
+        domStorageEnabled
+        style={{ height: 80 }}
+      />
+      <Button title="Log in" disabled={!token} onPress={logIn} />
+    </View>
+  );
+}
+```
+
+Add the page's domain to the widget's hostnames in the Cloudflare dashboard. Keep the WebView's user agent the same for the whole session, because Cloudflare says that changing it makes the challenge fail. We ran the page in Chrome with a test key and a stand-in for the app. We have not run it on a phone.
+
+There is also a package called [react-native-turnstile](https://www.npmjs.com/package/react-native-turnstile). Its readme says it loads a page hosted on `turnstile.1337707.xyz` and asks you to add that domain to your widget. With your own page, the token only passes through your domain.
+
+## When the backend rejects the token
+
+- **The token was used before.** Each token works once. Reset the widget after every request, also after a failed one.
+- **The token is too old.** It expires after 5 minutes. Leave the component's automatic refresh on, or reset the widget before you send the form.
+- **The header is empty.** The form was sent before the widget finished. Keep the button disabled until there is a token.
+- **The browser blocks the header.** When the API is on another domain, `cf-turnstile-response` has to be allowed in your CORS settings. In NestJS that is `allowedHeaders` in `enableCors()`, if you set that option.
+
+The [error codes page](./blog/turnstile-error-codes) explains what Cloudflare returns in each case.
