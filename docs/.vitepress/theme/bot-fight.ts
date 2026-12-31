@@ -62,7 +62,7 @@ export function readAddresses(text: string): Read {
   const many = (cidr: string, count: number, each: string) =>
     out.notes.push(`${cidr} becomes ${count} ${each}`);
 
-  for (const word of text.split(/[\s,;"'\[\]{}()]+/).filter(Boolean)) {
+  for (const word of text.split(/[\s,;"'[\]{}()]+/).filter(Boolean)) {
     if (out.rules.length > MOST_RULES) break;
     const asn = /^as(\d{1,10})$/i.exec(word);
     if (asn) {
