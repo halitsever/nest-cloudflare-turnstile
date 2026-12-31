@@ -80,9 +80,9 @@ What the Cloudflare \_\_cf_bm cookie does, how its value is built and when it ex
 
 Cloudflare Turnstile is free with no cap on checks, up to 20 widgets. Compare its cost with reCAPTCHA and hCaptcha for your traffic, and see Enterprise.
 
-## [Bot Fight Mode, Super Bot Fight Mode and Turnstile compared](/blog/cloudflare-bot-fight-mode)
+## [Cloudflare Bot Fight Mode: what it blocks and how to let clients through](/blog/cloudflare-bot-fight-mode)
 
-Bot Fight Mode challenges bot-like traffic on your whole Cloudflare domain. Turn it on or off, see what it blocked, whitelist an IP or use Super Bot Fight Mode.
+Bot Fight Mode blocks your API, webhooks or Shopify? See what was challenged, then build the allow rule for your IP list or a Skip rule for Super Bot Fight Mode.
 
 ## [How Cloudflare scores requests from bot to human](/blog/cloudflare-bot-score)
 

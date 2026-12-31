@@ -1,10 +1,10 @@
 ---
-title: 'Cloudflare Bot Fight Mode: What It Blocks and How to Whitelist'
+title: 'Cloudflare Bot Fight Mode: Allow APIs, Zapier and Shopify'
 titleTemplate: false
-description: 'Bot Fight Mode challenges bot-like traffic on your whole Cloudflare domain. Turn it on or off, see what it blocked, whitelist an IP or use Super Bot Fight Mode.'
-headline: 'Bot Fight Mode, Super Bot Fight Mode and Turnstile compared'
+description: 'Bot Fight Mode blocks your API, webhooks or Shopify? See what was challenged, then build the allow rule for your IP list or a Skip rule for Super Bot Fight Mode.'
+headline: 'Cloudflare Bot Fight Mode: what it blocks and how to let clients through'
 date: '2026-11-28'
-updated: '2026-12-10'
+updated: '2026-12-31'
 keyword: 'cloudflare bot fight mode'
 faq:
   [
@@ -15,6 +15,10 @@ faq:
     {
       'q': 'Can I whitelist an IP or path in Bot Fight Mode?',
       'a': 'Only by IP address, IP range or ASN. Cloudflare says Skip, Bypass and Allow rules have no effect on it because it runs outside the Ruleset Engine, and there are no per-path settings. An IP Access rule that matches the request first keeps it from firing. For path or user-agent exceptions, use Super Bot Fight Mode, which supports Skip rules.',
+    },
+    {
+      'q': 'Why does Bot Fight Mode block my Shopify admin?',
+      'a': 'The Shopify admin runs on admin.shopify.com, which is not part of your Cloudflare zone, so your Bot Fight Mode setting does not apply to it. It can challenge your storefront if your DNS records are proxied. Shopify asks you to set records that point to it to DNS only.',
     },
     {
       'q': 'Does Bot Fight Mode block Googlebot?',
@@ -31,11 +35,24 @@ faq:
   ]
 ---
 
-# Bot Fight Mode, Super Bot Fight Mode and Turnstile compared
+# Cloudflare Bot Fight Mode: what it blocks and how to let clients through
 
-<p class="post-meta">By <a href="https://halit.org">Halit Sever</a> · <time datetime="2026-11-28">28 November 2026</time> · Updated <time datetime="2026-12-10">10 December 2026</time></p>
+<p class="post-meta">By <a href="https://halit.org">Halit Sever</a> · <time datetime="2026-11-28">28 November 2026</time> · Updated <time datetime="2026-12-31">31 December 2026</time></p>
 
-<p class="lead">Cloudflare Bot Fight Mode is a free switch that challenges traffic matching known bot patterns on your whole domain. It has no settings and almost no exceptions: Skip rules, Page Rules and Allow rules do not touch it, and the only way to exempt a client is an IP Access rule that matches its address. That is why it is a common reason for an app's own API clients, webhooks or mobile app to start failing after a site moves behind Cloudflare. This post covers what it does, how to see and undo its effects, what Super Bot Fight Mode adds, and where a Turnstile widget fits instead.</p>
+<p class="lead">Cloudflare Bot Fight Mode is a free switch that challenges bot-like traffic on your whole domain. If it blocks your own API client, webhook or automation, you have three ways out: allow that client's IP addresses with an IP Access rule, turn the switch off, or move to a paid plan, where Super Bot Fight Mode accepts exceptions by path. Custom rules and Page Rules have no effect on the free version.</p>
+
+## Build the exception
+
+Choose your plan and paste the addresses. On Free you get IP Access rules, on a paid plan the expression for a Skip rule. Nothing you type leaves this page.
+
+<BotException />
+
+Two things to know before you use the Free version:
+
+- **The dashboard can hide the option.** Cloudflare says **IP access rules** appears under **Create rule** only once at least one such rule exists. The script creates rules through the API, so it also gets you past that.
+- **Allow is broad.** An allowed address skips custom rules, rate limiting and the managed WAF rules too. Add only addresses that belong to the service, and avoid allowing a whole cloud provider by its ASN.
+
+IP Access rules take single addresses, `/16` and `/24` for IPv4, and `/32`, `/48`, `/64` and `/128` for IPv6. A service that publishes a `/20` or a `/28` has to be split up, which the builder does for you.
 
 ## What Bot Fight Mode does
 
@@ -78,19 +95,37 @@ Cloudflare lists them plainly:
 - **It may challenge API and mobile app traffic.** A JSON client or a webhook sender cannot solve a JavaScript challenge.
 - **Content Security Policy.** For JavaScript detections, scripts under `/cdn-cgi/challenge-platform/` must be allowed, and a policy without nonces causes "Refused to execute inline script" errors. Nonces set in a `<meta>` tag are not supported.
 
-## How to whitelist traffic in Bot Fight Mode
+## How to whitelist an IP in Bot Fight Mode
 
-You can exempt clients by network (an IP address, an IP range or an ASN), and nothing else. The bot docs say Bot Fight Mode does not trigger when an [IP Access rule](https://developers.cloudflare.com/waf/tools/ip-access-rules/) matches the request first, for example a rule that matches the connecting IP. IP Access rules are available on the Free plan:
+You can exempt clients by network (an IP address, an IP range or an ASN), and nothing else. Bot Fight Mode does not trigger when an [IP Access rule](https://developers.cloudflare.com/waf/tools/ip-access-rules/) matches the request first. These rules are available on the Free plan. If the option is there in your dashboard:
 
 1. Go to **Security**, **Security rules**.
 2. Select **Create rule**, **IP access rules**.
 3. Enter the IP address, IP range or ASN, choose **Allow**, and add a note such as `Payment webhooks`.
 
-This works for a server with a fixed address or a webhook sender that publishes its IP ranges. It does nothing for a mobile app, whose users come from any network, or for a client whose IPs change.
+This works for a server with a fixed address or a sender that publishes its IP ranges. It does nothing for a mobile app, whose users come from any network.
 
-Cloudflare's [false positives page](https://developers.cloudflare.com/bots/troubleshooting/false-positives/) also says Bot Fight Mode is disabled when any IP Access rule is present, while the same page and the main Bot Fight Mode page say it still runs and only stops for requests a rule matches. Plan on the narrower reading: only the IPs you list are exempt.
+Cloudflare's [false positives page](https://developers.cloudflare.com/bots/troubleshooting/false-positives/) says in one place that Bot Fight Mode is disabled when any IP Access rule is present, and in another that it still runs and only stops for requests a rule matches. Plan on the second: only the addresses you list are exempt.
 
-To exempt a path, such as `/api/` or `/webhooks/`, you need a product that runs on the Ruleset Engine.
+## Shopify, Zapier, WordPress and webhooks
+
+### Shopify
+
+The admin at `admin.shopify.com` is not on your domain, so a setting in your Cloudflare account cannot challenge it. What it can challenge is your storefront, and anything that calls your store through your own domain.
+
+That only happens if your DNS records are proxied (orange cloud), and here the two companies disagree. [Shopify's help page](https://help.shopify.com/en/manual/domains/add-a-domain/connecting-domains/connecting-to-cloudflare) says every record that points to Shopify should be **DNS only** and that Cloudflare proxy setups are not supported. [Cloudflare's Shopify guide](https://developers.cloudflare.com/cloudflare-for-platforms/cloudflare-for-saas/saas-customers/provider-guides/shopify/) describes a proxied setup on any plan. With **DNS only**, traffic does not pass through your Cloudflare zone and Bot Fight Mode has nothing to act on. That is the setup Shopify will help you with.
+
+### Zapier
+
+[Zapier says](https://help.zapier.com/hc/en-us/articles/8496216020877-Zapier-IP-addresses-and-allowlisting) it has no single fixed range: requests come from changing addresses in Amazon's `us-east-1` region, and it warns against allowing that whole region. So on the Free plan an IP rule fits only if your Zapier account uses a [static IP address](https://help.zapier.com/hc/en-us/articles/15406083674509-Use-a-static-IP-address-to-connect-to-Zapier). Otherwise turn Bot Fight Mode off. A custom rule that matches the user agent does not help on Free. On a paid plan, a Skip rule for the path Zapier calls does.
+
+### WordPress REST API and loopback requests
+
+On Free, allow the address of the server or service that calls `/wp-json/`. For calls WordPress makes to itself, that is your server's own public IP. On a paid plan, use `/wp-json/` as the path in the builder, and turn on [Optimize for WordPress](https://developers.cloudflare.com/bots/troubleshooting/wordpress-loopback-issue/), which lets loopback requests through.
+
+### GitHub and Stripe webhooks
+
+Both publish their addresses. The builder loads GitHub's current list, and Stripe keeps its webhook addresses on [its IP page](https://docs.stripe.com/ips). These lists change, so run the script again when a delivery fails. An address is not proof of the sender: keep checking the webhook signature in your code.
 
 ## Super Bot Fight Mode
 
@@ -141,12 +176,6 @@ signUp(@Body() body: SignUpDto) {
 
 The guard rejects a missing or invalid token with `400 Bad Request` before the handler runs ([get started](/get-started)).
 
-## Choosing
-
-- A content site with no API, on the free plan: Bot Fight Mode is a reasonable default. Watch Security Events for requests labelled **Bot Fight Mode**.
-- A site with an API, webhooks or a mobile app on the free plan: leave Bot Fight Mode off and protect the forms that attract abuse with Turnstile. Fixed-IP partners can go in IP Access rules if you keep it on.
-- On Pro or higher: Super Bot Fight Mode with Skip rules for your API paths, plus Turnstile on forms where you want proof of a person.
-
 ## FAQ
 
 ### What does Cloudflare Bot Fight Mode do?
@@ -156,6 +185,10 @@ It identifies traffic that matches known bot patterns across the whole domain an
 ### Can I whitelist an IP or path in Bot Fight Mode?
 
 Only by IP address, IP range or ASN. Cloudflare says Skip, Bypass and Allow rules have no effect on it because it runs outside the Ruleset Engine, and there are no per-path settings. An IP Access rule that matches the request first keeps it from firing. For path or user-agent exceptions, use Super Bot Fight Mode, which supports Skip rules.
+
+### Why does Bot Fight Mode block my Shopify admin?
+
+The Shopify admin runs on admin.shopify.com, which is not part of your Cloudflare zone, so your Bot Fight Mode setting does not apply to it. It can challenge your storefront if your DNS records are proxied. Shopify asks you to set records that point to it to DNS only.
 
 ### Does Bot Fight Mode block Googlebot?
 
