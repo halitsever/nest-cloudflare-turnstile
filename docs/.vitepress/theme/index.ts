@@ -1,6 +1,7 @@
 import DefaultTheme from 'vitepress/theme-without-fonts';
 import { withBase, type Theme } from 'vitepress';
 import { h } from 'vue';
+import BotException from './components/BotException.vue';
 import CaptchaCost from './components/CaptchaCost.vue';
 import CfBmReader from './components/CfBmReader.vue';
 import ChallengeCheck from './components/ChallengeCheck.vue';
@@ -32,6 +33,7 @@ export default {
       'not-found': () => h(NotFound),
     }),
   enhanceApp({ app }) {
+    app.component('BotException', BotException);
     app.component('CaptchaCost', CaptchaCost);
     app.component('CfBmReader', CfBmReader);
     app.component('ChallengeCheck', ChallengeCheck);
