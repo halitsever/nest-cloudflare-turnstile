@@ -8,7 +8,7 @@ Install with `npm install nest-cloudflare-turnstile` (Node.js 20 or later). Regi
 
 - [Home](https://projects.halit.org/nest-cloudflare-turnstile/): overview and a quick example
 - [Get started](https://projects.halit.org/nest-cloudflare-turnstile/get-started.html): install, register the module, protect a route and send the token from the browser
-- [Frontend frameworks](https://projects.halit.org/nest-cloudflare-turnstile/frontend.html): sending the token from React, Next.js, Vue and Angular
+- [Frontend frameworks](https://projects.halit.org/nest-cloudflare-turnstile/frontend.html): which package to use in React, Next.js, Vue, Angular and React Native, and how to send the token
 - [Options](https://projects.halit.org/nest-cloudflare-turnstile/turnstile-options.html): every module option with its type and default
 - [Error handling](https://projects.halit.org/nest-cloudflare-turnstile/error-handling.html): responses for missing or invalid tokens, custom exceptions and onError
 - [Testing](https://projects.halit.org/nest-cloudflare-turnstile/testing.html): skipIf, stubbing the service and Cloudflare's test keys
