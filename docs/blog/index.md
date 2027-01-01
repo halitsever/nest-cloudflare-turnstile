@@ -44,9 +44,9 @@ Why a captcha widget alone protects nothing, what a server-side check must verif
 
 Seeing "Please unblock challenges.cloudflare.com to proceed"? Test your browser in one click, then fix it in Chrome, on iPhone, in ChatGPT or on your network.
 
-## [What happens while Cloudflare is verifying you are human](/blog/verifying-you-are-human)
+## [Verifying you are human: find out why it is stuck](/blog/verifying-you-are-human)
 
-What Cloudflare does while a page says verifying you are human, why it may think you are a bot, what causes a verification loop and what site owners can change.
+Stuck on Verifying you are human, this may take a few seconds? Test your browser for the usual causes in one click, then stop the loop.
 
 ## [Too many redirects: find the loop and fix it](/blog/too-many-redirects)
 

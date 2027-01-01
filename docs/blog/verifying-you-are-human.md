@@ -1,32 +1,72 @@
 ---
-title: 'Verifying You Are Human: Cloudflare Checks Explained'
+title: 'Verifying You Are Human Stuck or Looping? Test Your Browser'
 titleTemplate: false
-description: 'What Cloudflare does while a page says verifying you are human, why it may think you are a bot, what causes a verification loop and what site owners can change.'
-headline: 'What happens while Cloudflare is verifying you are human'
+description: 'Stuck on Verifying you are human, this may take a few seconds? Test your browser for the usual causes in one click, then stop the loop.'
+headline: 'Verifying you are human: find out why it is stuck'
 date: '2026-11-28'
+updated: '2027-01-01'
 keyword: 'verifying you are human. this may take a few seconds.'
 faq:
   [
     {
-      'q': 'Why does Cloudflare keep saying verifying you are human?',
-      'a': 'The site has a rule that challenges your request, for example because of your IP address reputation, a high threat score or a bot detection. If the check never finishes, an extension, disabled JavaScript or cookies, or an outdated browser is the usual cause.',
+      'q': 'Why am I stuck on "Verifying you are human"?',
+      'a': 'Usually a VPN, an ad blocker or privacy extension, blocked cookies or JavaScript, a wrong clock or an old browser. Try a private window without the VPN first. If another device on the same network is stuck too, your IP address is the likely reason.',
     },
     {
-      'q': 'How long does Cloudflare human verification take?',
-      'a': 'Cloudflare says a non-interactive challenge typically takes less than five seconds. A managed challenge passes most visitors without a click and only asks for one when signals look automated.',
+      'q': 'How long does it take?',
+      'a': 'Cloudflare says a check without a click typically takes less than five seconds. If it runs for more than a minute, reload once and then look for the cause.',
     },
     {
       'q': 'Why does Cloudflare think I am a bot?',
-      'a': "Cloudflare's docs list a high threat score for your IP, poor IP reputation (common on shared VPNs and corporate proxies), bot detection, the site's own firewall rules and the Browser Integrity Check.",
+      'a': "Cloudflare lists a high threat score for your IP address, an address with a history of abuse (common on shared VPNs and company proxies), traffic that looks automated, the site's own rules and the Browser Integrity Check.",
+    },
+    {
+      'q': 'Is it a virus?',
+      'a': 'The real page is not. It asks for a click at most. If a page tells you to press Windows+R or paste a command to prove you are human, close it: that is malware.',
     },
   ]
 ---
 
-# What happens while Cloudflare is verifying you are human
+# Verifying you are human: find out why it is stuck
 
-<p class="post-meta">By <a href="https://halit.org">Halit Sever</a> · <time datetime="2026-11-28">28 November 2026</time></p>
+<p class="post-meta">By <a href="https://halit.org">Halit Sever</a> · <time datetime="2026-11-28">28 November 2026</time>, updated <time datetime="2027-01-01">1 January 2027</time></p>
 
-<p class="lead">"Verifying you are human. This may take a few seconds." is the line many people know from Cloudflare's challenge page, the screen that appears before a site loads. It is not the site being slow: Cloudflare has paused your request and is running checks in your browser. Here is what those checks are, why you got one, and what to do when the page never moves on.</p>
+<p class="lead">Cloudflare shows "Verifying you are human. This may take a few seconds." while it checks your browser before a site opens. Cloudflare says that typically takes less than five seconds. If it stays or keeps coming back, something in your browser, on your device or on your network is in the way. The test below looks for the usual causes.</p>
+
+## Test your browser
+
+The button looks at your browser version, cookies and clock, then runs Cloudflare's check with a public test key. Nothing loads from Cloudflare until you press it, and this page stores nothing.
+
+<HumanCheck />
+
+The test key always passes, so "OK" for the connection means the check can run here. It does not mean the other site will let you in.
+
+## Fix the loop, in order
+
+1. **Turn off your VPN or proxy** and reload. Many people share its address, and Cloudflare judges the address too.
+2. **Open the page in a private window.** Extensions are normally off there. If the page opens, an ad blocker, script blocker or user agent switcher is the cause. Turn it off for that site.
+3. **Allow cookies and JavaScript.** A passed check is stored in a cookie named `cf_clearance`. Without it you start again on every page.
+4. **Set the clock to automatic.** A wrong date or time makes the check fail.
+5. **Update the browser,** or try another one. Links opened inside an app such as Instagram use that app's own browser, so open them in Chrome or Safari.
+6. **Try mobile data.** If that works, the cause is your network or its IP address.
+7. **Send the site the Ray ID** at the bottom of the page. Only the owner can see which rule stopped you and change it.
+
+Most of these are also in Cloudflare's [challenge solve issues page](https://developers.cloudflare.com/cloudflare-challenges/troubleshooting/challenge-solve-issues/), and it has its own [compatibility check](https://debug.challenges.cloudflare.com/). If the page says it cannot load the challenge at all, see [please unblock challenges.cloudflare.com](/blog/unblock-challenges-cloudflare-com).
+
+## Error codes in the box
+
+Some pages show a number when the check fails. These are the ones a visitor can do something about, from [Cloudflare's list](https://developers.cloudflare.com/turnstile/troubleshooting/client-side-errors/error-codes/):
+
+| Code          | Meaning                 | What to do                  |
+| ------------- | ----------------------- | --------------------------- |
+| `110600`      | Timed out               | Check the clock             |
+| `200100`      | Wrong clock or old copy | Set the clock, reload       |
+| `200500`      | Frame is blocked        | Turn off the ad blocker     |
+| `300…` `600…` | Looks like a bot        | Turn off VPN and extensions |
+
+Codes that start with `110` (except `110600` and `110620`) or `400` are mistakes in the site's setup. You can't fix those.
+
+In the developer tools, a `401` for a Private Access Token and failed lookups for subdomains of `challenges.cloudflare.com` are normal and not the cause.
 
 ## What the page is
 
@@ -69,21 +109,6 @@ Cloudflare's [troubleshooting page](https://developers.cloudflare.com/cloudflare
 
 None of these mean the site has decided you are a bot. They mean it asks for proof before letting the request through.
 
-## When it loops or never finishes
-
-Cloudflare's [challenge solve issues page](https://developers.cloudflare.com/cloudflare-challenges/troubleshooting/challenge-solve-issues/) gives the causes of a loop: an unstable network, browser settings or extensions that block the challenge scripts, an unsupported browser, JavaScript turned off, and strong bot signals. Its steps for visitors:
-
-1. Update the browser. Internet Explorer is not supported, and very old browsers have limited support.
-2. Turn off extensions, especially ad, script and fingerprinting blockers, and reload. A private window does this quickly.
-3. Make sure JavaScript and cookies are on. The clearance is a cookie, so a browser that drops cookies is challenged again on every page.
-4. Try another browser or device.
-5. Turn off a VPN or proxy for the test.
-6. Run Cloudflare's compatibility check at `https://debug.challenges.cloudflare.com/`.
-
-If none of that works, send the site the Ray ID from the page. Only the site owner can change why the rule fires. If the page says it cannot load the challenge at all, see [please unblock challenges.cloudflare.com](/blog/unblock-challenges-cloudflare-com).
-
-Two things that look like errors are normal, according to the same page: a `401` on a Private Access Token request in developer tools, and failed DNS lookups for subdomains of `challenges.cloudflare.com` during a Turnstile check.
-
 ## For site owners
 
 - Prefer **Managed Challenge** over the other types, as Cloudflare recommends.
@@ -97,17 +122,21 @@ A real Cloudflare check asks, at most, for a click. Pages that copy this screen 
 
 ## FAQ
 
-### Why does Cloudflare keep saying verifying you are human?
+### Why am I stuck on "Verifying you are human"?
 
-The site has a rule that challenges your request, for example because of your IP address reputation, a high threat score or a bot detection. If the check never finishes, an extension, disabled JavaScript or cookies, or an outdated browser is the usual cause.
+Usually a VPN, an ad blocker or privacy extension, blocked cookies or JavaScript, a wrong clock or an old browser. Try a private window without the VPN first. If another device on the same network is stuck too, your IP address is the likely reason.
 
-### How long does Cloudflare human verification take?
+### How long does it take?
 
-Cloudflare says a non-interactive challenge typically takes less than five seconds. A managed challenge passes most visitors without a click and only asks for one when signals look automated.
+Cloudflare says a check without a click typically takes less than five seconds. If it runs for more than a minute, reload once and then look for the cause.
 
 ### Why does Cloudflare think I am a bot?
 
-Cloudflare's docs list a high threat score for your IP, poor IP reputation (common on shared VPNs and corporate proxies), bot detection, the site's own firewall rules and the Browser Integrity Check.
+Cloudflare lists a high threat score for your IP address, an address with a history of abuse (common on shared VPNs and company proxies), traffic that looks automated, the site's own rules and the Browser Integrity Check.
+
+### Is it a virus?
+
+The real page is not. It asks for a click at most. If a page tells you to press Windows+R or paste a command to prove you are human, close it: that is malware.
 
 ## Related posts
 

@@ -176,5 +176,5 @@ The response came from a Cloudflare site through a different host, usually a dev
 - [Error 1015: you are being rate limited](/blog/cloudflare-error-1015)
 - [How Cloudflare scores requests from bot to human](/blog/cloudflare-bot-score)
 - [Bot Fight Mode, Super Bot Fight Mode and Turnstile compared](/blog/cloudflare-bot-fight-mode)
-- [What happens while Cloudflare is verifying you are human](/blog/verifying-you-are-human)
+- [Verifying you are human: find out why it is stuck](/blog/verifying-you-are-human)
 - [All posts](/blog/)
