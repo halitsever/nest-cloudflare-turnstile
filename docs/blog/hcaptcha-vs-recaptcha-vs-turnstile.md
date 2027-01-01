@@ -1,10 +1,10 @@
 ---
 title: 'hCaptcha vs reCAPTCHA vs Turnstile: We Measured All Three'
 titleTemplate: false
-description: 'hCaptcha vs reCAPTCHA vs Turnstile: what each widget adds to your page in our test, who sees a puzzle, free plans, scores, and which one to pick.'
+description: 'Try hCaptcha, reCAPTCHA and Turnstile side by side, and compare page weight from our test, free plans, prices and puzzles to pick the right one.'
 headline: 'hCaptcha vs reCAPTCHA vs Turnstile, measured and compared'
 date: '2026-11-28'
-updated: '2026-12-27'
+updated: '2027-01-01'
 keyword: 'hcaptcha vs recaptcha'
 faq:
   [
@@ -15,6 +15,10 @@ faq:
     {
       'q': 'Which captcha is the lightest?',
       'a': 'Turnstile in our test: 337 KB in 3 requests, against 465 KB in 13 requests for reCAPTCHA v2 and 571 KB in 4 requests for hCaptcha. We used the public test keys, so live keys can differ.',
+    },
+    {
+      'q': 'How long is an hCaptcha token valid?',
+      'a': '120 seconds by default, and only for one check. After that, siteverify answers expired-input-response. reCAPTCHA tokens also last two minutes, Turnstile tokens 300 seconds.',
     },
     {
       'q': 'Is hCaptcha better than reCAPTCHA?',
@@ -33,9 +37,17 @@ faq:
 
 # hCaptcha vs reCAPTCHA vs Turnstile, measured and compared
 
-<p class="post-meta">By <a href="https://halit.org">Halit Sever</a> · <time datetime="2026-11-28">28 November 2026</time>, updated <time datetime="2026-12-27">27 December 2026</time></p>
+<p class="post-meta">By <a href="https://halit.org">Halit Sever</a> · <time datetime="2026-11-28">28 November 2026</time>, updated <time datetime="2027-01-01">1 January 2027</time></p>
 
 <p class="lead">Pick reCAPTCHA v3 if you need a score, hCaptcha if you want a quick swap away from Google that keeps your reCAPTCHA v2 code, and Turnstile if you want no image puzzles on a free plan. We also loaded all three on an empty page: hCaptcha was the heaviest and Turnstile the lightest.</p>
+
+## Try all three here
+
+Each button loads the real widget with the vendor's public test key. Before you click, none of the three is loaded. The red lines in them only appear with test keys. Once a widget is solved, you see how long your server has to verify the token.
+
+<CaptchaTry />
+
+People often fill in a long form after the captcha. Two minutes are short for that, so put the widget at the end of the form, or ask for a new token when the old one expires.
 
 ## What each widget adds to your page
 
@@ -57,16 +69,18 @@ If the form sits far down the page, load the widget when the visitor gets near i
 
 ## The short version
 
-|                      | Google reCAPTCHA                                              | hCaptcha                                                      | Cloudflare Turnstile                                                           |
-| -------------------- | ------------------------------------------------------------- | ------------------------------------------------------------- | ------------------------------------------------------------------------------ |
-| Widget types         | v2 checkbox, v2 invisible, v3 score                           | Checkbox by default; passive modes on Enterprise              | Managed, non-interactive, invisible                                            |
-| What the server gets | `success`; v3 adds a `score` from 0.0 to 1.0                  | `success`; a risk score on Enterprise                         | `success`, plus `action` and `cdata` you set on the widget                     |
-| Token lifetime       | Two minutes, verified once                                    | Verified once, 120 seconds by default                         | 300 seconds, verified once                                                     |
-| Siteverify request   | `POST https://www.google.com/recaptcha/api/siteverify`        | `POST https://api.hcaptcha.com/siteverify`, form-encoded only | `POST https://challenges.cloudflare.com/turnstile/v0/siteverify`, form or JSON |
-| Browser field        | `g-recaptcha-response`                                        | `h-captcha-response`                                          | `cf-turnstile-response`                                                        |
-| Free plan            | Essentials: up to 10,000 assessments a month per organization | Free plan with a classic challenge most visitors see          | Up to 20 widgets, no cap on challenges                                         |
+|                      | Google reCAPTCHA                                              | hCaptcha                                                            | Cloudflare Turnstile                                                           |
+| -------------------- | ------------------------------------------------------------- | ------------------------------------------------------------------- | ------------------------------------------------------------------------------ |
+| Widget types         | v2 checkbox, v2 invisible, v3 score                           | Checkbox by default; passive modes on Enterprise                    | Managed, non-interactive, invisible                                            |
+| What the server gets | `success`; v3 adds a `score` from 0.0 to 1.0                  | `success`; a risk score on Enterprise                               | `success`, plus `action` and `cdata` you set on the widget                     |
+| Token lifetime       | Two minutes, verified once                                    | Verified once, 120 seconds by default                               | 300 seconds, verified once                                                     |
+| Siteverify request   | `POST https://www.google.com/recaptcha/api/siteverify`        | `POST https://api.hcaptcha.com/siteverify`, form-encoded only       | `POST https://challenges.cloudflare.com/turnstile/v0/siteverify`, form or JSON |
+| Browser field        | `g-recaptcha-response`                                        | `h-captcha-response`                                                | `cf-turnstile-response`                                                        |
+| Free plan            | Essentials: up to 10,000 assessments a month per organization | Basic: up to 10,000 requests a month, most visitors see a challenge | Up to 20 widgets, no cap on challenges                                         |
 
-The figures come from each vendor's documentation and pricing page as of November 2026: [reCAPTCHA v3](https://developers.google.com/recaptcha/docs/v3), [reCAPTCHA verify](https://developers.google.com/recaptcha/docs/verify), [reCAPTCHA tiers](https://docs.cloud.google.com/recaptcha/docs/compare-tiers), [hCaptcha docs](https://docs.hcaptcha.com/), [hCaptcha Pro](https://www.hcaptcha.com/pro), [Turnstile server-side validation](https://developers.cloudflare.com/turnstile/get-started/server-side-validation/) and [Turnstile plans](https://developers.cloudflare.com/turnstile/plans/). Prices and limits change, so check those pages before you choose.
+**What it costs above the free plan.** hCaptcha Pro is $99 a month when you pay for a year, or $139 month by month, with 100,000 evaluations. reCAPTCHA takes $8 a month from 10,001 to 100,000 assessments, and even the free tier needs a payment method in Google Cloud. Turnstile's free plan doesn't count checks. For your own numbers, use the [captcha price calculator](/blog/cloudflare-turnstile-pricing).
+
+The figures come from each vendor's documentation and pricing page as of November 2026, with plans and prices read again on 1 January 2027: [reCAPTCHA v3](https://developers.google.com/recaptcha/docs/v3), [reCAPTCHA verify](https://developers.google.com/recaptcha/docs/verify), [reCAPTCHA tiers](https://docs.cloud.google.com/recaptcha/docs/compare-tiers), [hCaptcha docs](https://docs.hcaptcha.com/), [hCaptcha Pro](https://www.hcaptcha.com/pro), [hCaptcha pricing](https://www.hcaptcha.com/pricing), [hCaptcha plans](https://www.hcaptcha.com/plans), [Turnstile server-side validation](https://developers.cloudflare.com/turnstile/get-started/server-side-validation/) and [Turnstile plans](https://developers.cloudflare.com/turnstile/plans/). Prices and limits change, so check those pages before you choose.
 
 ## hCaptcha vs reCAPTCHA: the difference in short
 
@@ -115,6 +129,10 @@ They come from different companies and answer differently. reCAPTCHA is from Goo
 ### Which captcha is the lightest?
 
 Turnstile in our test: 337 KB in 3 requests, against 465 KB in 13 requests for reCAPTCHA v2 and 571 KB in 4 requests for hCaptcha. We used the public test keys, so live keys can differ.
+
+### How long is an hCaptcha token valid?
+
+120 seconds by default, and only for one check. After that, siteverify answers `expired-input-response`. reCAPTCHA tokens also last two minutes, Turnstile tokens 300 seconds.
 
 ### Is hCaptcha better than reCAPTCHA?
 

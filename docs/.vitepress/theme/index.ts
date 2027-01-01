@@ -3,6 +3,7 @@ import { withBase, type Theme } from 'vitepress';
 import { h } from 'vue';
 import BotException from './components/BotException.vue';
 import CaptchaCost from './components/CaptchaCost.vue';
+import CaptchaTry from './components/CaptchaTry.vue';
 import CfBmReader from './components/CfBmReader.vue';
 import BlockFinder from './components/BlockFinder.vue';
 import ChallengeCheck from './components/ChallengeCheck.vue';
@@ -38,6 +39,7 @@ export default {
   enhanceApp({ app }) {
     app.component('BotException', BotException);
     app.component('CaptchaCost', CaptchaCost);
+    app.component('CaptchaTry', CaptchaTry);
     app.component('CfBmReader', CfBmReader);
     app.component('BlockFinder', BlockFinder);
     app.component('ChallengeCheck', ChallengeCheck);
