@@ -24,9 +24,9 @@ What Cloudflare Turnstile is, how its widget turns a background challenge into a
 
 What Cloudflare Turnstile error 600010 means, the other client-side codes such as 110200 and 300 errors, siteverify error codes and the fixes Cloudflare lists.
 
-## [Turnstile or reCAPTCHA: what differs for your app](/blog/cloudflare-turnstile-vs-recaptcha)
+## [Cloudflare Turnstile vs Google reCAPTCHA, with a code converter](/blog/cloudflare-turnstile-vs-recaptcha)
 
-Cloudflare Turnstile vs Google reCAPTCHA: challenges, scores, token lifetime, free tiers and what the switch changes in your backend code and your tests.
+Cloudflare Turnstile vs Google reCAPTCHA: price, page weight, score and token rules side by side. Paste your reCAPTCHA code and get the Turnstile version.
 
 ## [Setting up the Turnstile widget in the page](/blog/turnstile-widget-options)
 

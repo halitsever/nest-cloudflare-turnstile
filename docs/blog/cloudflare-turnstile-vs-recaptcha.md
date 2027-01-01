@@ -1,9 +1,10 @@
 ---
-title: 'Cloudflare Turnstile vs reCAPTCHA'
+title: 'Turnstile vs reCAPTCHA: Compare and Convert Your Code'
 titleTemplate: false
-description: 'Cloudflare Turnstile vs Google reCAPTCHA: challenges, scores, token lifetime, free tiers and what the switch changes in your backend code and your tests.'
-headline: 'Turnstile or reCAPTCHA: what differs for your app'
+description: 'Cloudflare Turnstile vs Google reCAPTCHA: price, page weight, score and token rules side by side. Paste your reCAPTCHA code and get the Turnstile version.'
+headline: 'Cloudflare Turnstile vs Google reCAPTCHA, with a code converter'
 date: '2026-11-28'
+updated: '2027-01-01'
 keyword: 'cloudflare turnstile vs recaptcha'
 faq:
   [
@@ -22,11 +23,19 @@ faq:
   ]
 ---
 
-# Turnstile or reCAPTCHA: what differs for your app
+# Cloudflare Turnstile vs Google reCAPTCHA, with a code converter
 
-<p class="post-meta">By <a href="https://halit.org">Halit Sever</a> · <time datetime="2026-11-28">28 November 2026</time></p>
+<p class="post-meta">By <a href="https://halit.org">Halit Sever</a> · <time datetime="2026-11-28">28 November 2026</time>, updated <time datetime="2027-01-01">1 January 2027</time></p>
 
-<p class="lead">Turnstile and reCAPTCHA solve the same problem with the same token-and-siteverify design. The differences that matter in practice are the score, the free tier and a handful of fields on the server. This post compares them; the step-by-step move of a NestJS app is on the migration page.</p>
+<p class="lead">Take Turnstile if you want a free check without image puzzles and without a monthly limit. Stay with reCAPTCHA v3 if your app uses its score, because Turnstile only answers yes or no. Moving a v2 form is mostly a change of names, and the converter below does that part.</p>
+
+## Convert your reCAPTCHA code
+
+Paste HTML, JavaScript or the server part. Everything happens in your browser, nothing is sent.
+
+<RecaptchaConvert />
+
+Cloudflare also has a shortcut for v2: load its script with `?compat=recaptcha` and change only the keys and the siteverify address ([migration docs](https://developers.cloudflare.com/turnstile/migration/recaptcha/)). That is quick for a test. The converted code is easier to read a year later, because it no longer says reCAPTCHA.
 
 ## Side by side
 
@@ -37,10 +46,11 @@ faq:
 | Token lifetime       | Two minutes, verified once                                    | 300 seconds, verified once                                                           |
 | Siteverify           | `https://www.google.com/recaptcha/api/siteverify`             | `https://challenges.cloudflare.com/turnstile/v0/siteverify`, POST only, form or JSON |
 | Fields you can check | `hostname`; v3 adds `action` and `score`                      | `hostname`, `action`, `cdata`                                                        |
+| Page weight, v2 test | 465 KB in 13 requests                                         | 337 KB in 3 requests                                                                 |
 | Free tier            | Essentials: up to 10,000 assessments a month per organization | Up to 20 widgets, no cap on challenges                                               |
 | Test keys            | Published by Google                                           | Five site keys and three secret keys                                                 |
 
-Turnstile's free plan limits are broken down in [Turnstile pricing](/blog/cloudflare-turnstile-pricing).
+The page weight is [our own measurement](/blog/hcaptcha-vs-recaptcha-vs-turnstile) with the public test keys. Turnstile's free plan limits are broken down in [Turnstile pricing](/blog/cloudflare-turnstile-pricing).
 
 Sources, as of November 2026: [reCAPTCHA v3](https://developers.google.com/recaptcha/docs/v3), [reCAPTCHA verify](https://developers.google.com/recaptcha/docs/verify), [reCAPTCHA tiers](https://docs.cloud.google.com/recaptcha/docs/compare-tiers), [Turnstile validation](https://developers.cloudflare.com/turnstile/get-started/server-side-validation/), [Turnstile plans](https://developers.cloudflare.com/turnstile/plans/).
 
@@ -50,11 +60,37 @@ reCAPTCHA v3 does not decide for you. It returns a number, and Google suggests 0
 
 So the switch is easy for apps that use reCAPTCHA v2 or treat the v3 score as pass or fail at one threshold. Apps that branch on several score ranges need a different signal for the grey zone, such as rate limits. Turnstile's Enterprise plan adds an [Ephemeral ID](/advanced#ephemeral-ids), a short-lived device ID that suits rate limits.
 
+## From reCAPTCHA v3
+
+v3 has no widget in the page. Turnstile always needs an element, even when visitors see nothing. Put it in the form and read the token in a callback:
+
+```html
+<script
+  src="https://challenges.cloudflare.com/turnstile/v0/api.js"
+  async
+  defer
+></script>
+<script>
+  function onToken(token) {
+    // the same place where v3's .then(token => ...) was
+  }
+</script>
+
+<div
+  class="cf-turnstile"
+  data-sitekey="YOUR_TURNSTILE_SITE_KEY"
+  data-action="login"
+  data-callback="onToken"
+></div>
+```
+
+For a check nobody sees, choose the invisible type when you create the widget in the Cloudflare dashboard. Inside a form you don't need the callback: the token is sent as the field `cf-turnstile-response`.
+
 ## Front-end differences
 
 - Field name: `g-recaptcha-response` becomes `cf-turnstile-response`.
 - Script: Turnstile loads from `challenges.cloudflare.com`. Cloudflare asks you not to proxy or cache it.
-- Compatibility: `api.js?compat=recaptcha` registers Turnstile as `grecaptcha` for code written against reCAPTCHA v2. Cloudflare says migration "is currently compatible up to reCAPTCHA v2" ([migration docs](https://developers.cloudflare.com/turnstile/migration/recaptcha/)).
+- Empty answer: `turnstile.getResponse()` gives `undefined` while there is no token, where old code often tests `.length === 0`. That line then stops with an error.
 - Labels: reCAPTCHA v3 actions allow letters, digits, slashes and underscores. Turnstile's `data-action` allows up to 32 letters, digits, `_` and `-`, so an action with a slash must be renamed.
 
 ## Back-end differences

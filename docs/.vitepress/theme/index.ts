@@ -11,6 +11,7 @@ import Error503 from './components/Error503.vue';
 import NetInternals from './components/NetInternals.vue';
 import NotFound from './components/NotFound.vue';
 import PortCheck from './components/PortCheck.vue';
+import RecaptchaConvert from './components/RecaptchaConvert.vue';
 import RedirectLoop from './components/RedirectLoop.vue';
 import TestKeys from './components/TestKeys.vue';
 import TurnstileDemo from './components/TurnstileDemo.vue';
@@ -43,6 +44,7 @@ export default {
     app.component('Error503', Error503);
     app.component('NetInternals', NetInternals);
     app.component('PortCheck', PortCheck);
+    app.component('RecaptchaConvert', RecaptchaConvert);
     app.component('RedirectLoop', RedirectLoop);
     app.component('TestKeys', TestKeys);
     app.component('TurnstileDemo', TurnstileDemo);
