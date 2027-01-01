@@ -136,7 +136,7 @@ Yes, it belongs to Cloudflare. Be careful with pages that ask you to paste comma
 ## Related posts
 
 - [Error 1015: you are being rate limited](/blog/cloudflare-error-1015)
-- [What happens while Cloudflare is verifying you are human](/blog/verifying-you-are-human)
+- [Verifying you are human: find out why it is stuck](/blog/verifying-you-are-human)
 - [Turnstile error codes, from 600010 to timeout-or-duplicate](/blog/turnstile-error-codes)
 - [The \_\_cf_bm cookie: what it does and how to read its value](/blog/cf-bm-cookie)
 - [Too many redirects: find the loop and fix it](/blog/too-many-redirects)

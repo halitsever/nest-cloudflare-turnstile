@@ -5,6 +5,7 @@ import BotException from './components/BotException.vue';
 import CaptchaCost from './components/CaptchaCost.vue';
 import CfBmReader from './components/CfBmReader.vue';
 import ChallengeCheck from './components/ChallengeCheck.vue';
+import HumanCheck from './components/HumanCheck.vue';
 import HomePage from './components/HomePage.vue';
 import Error503 from './components/Error503.vue';
 import NetInternals from './components/NetInternals.vue';
@@ -37,6 +38,7 @@ export default {
     app.component('CaptchaCost', CaptchaCost);
     app.component('CfBmReader', CfBmReader);
     app.component('ChallengeCheck', ChallengeCheck);
+    app.component('HumanCheck', HumanCheck);
     app.component('HomePage', HomePage);
     app.component('Error503', Error503);
     app.component('NetInternals', NetInternals);

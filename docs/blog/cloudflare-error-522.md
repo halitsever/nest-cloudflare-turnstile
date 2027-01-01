@@ -173,7 +173,7 @@ No. Cloudflare lists both limits, 19 seconds for the connection and 90 seconds f
 ## Related posts
 
 - [Error 1015: you are being rate limited](/blog/cloudflare-error-1015)
-- [What happens while Cloudflare is verifying you are human](/blog/verifying-you-are-human)
+- [Verifying you are human: find out why it is stuck](/blog/verifying-you-are-human)
 - [Bot Fight Mode, Super Bot Fight Mode and Turnstile compared](/blog/cloudflare-bot-fight-mode)
 - [Too many redirects: find the loop and fix it](/blog/too-many-redirects)
 - [All posts](/blog/)

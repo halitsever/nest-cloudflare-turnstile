@@ -206,7 +206,7 @@ They do different jobs. Bot Fight Mode challenges suspected bots anywhere on a p
 
 - [How Cloudflare scores requests from bot to human](/blog/cloudflare-bot-score)
 - [The \_\_cf_bm cookie: what it does and how to read its value](/blog/cf-bm-cookie)
-- [What happens while Cloudflare is verifying you are human](/blog/verifying-you-are-human)
+- [Verifying you are human: find out why it is stuck](/blog/verifying-you-are-human)
 - [How much Cloudflare Turnstile costs, and what Enterprise adds](/blog/cloudflare-turnstile-pricing)
 - [Error 522: connection timed out](/blog/cloudflare-error-522)
 - [All posts](/blog/)
