@@ -1,10 +1,10 @@
 ---
 title: 'Please Unblock challenges.cloudflare.com to Proceed: Fix'
 titleTemplate: false
-description: 'Asked to unblock challenges.cloudflare.com to proceed? Test your browser in one click, then fix it in Chrome, on iPhone, in ChatGPT or on your network.'
+description: 'Two quick tests show what blocks challenges.cloudflare.com: an extension, your VPN or the network. Then get the exact fix for Chrome, iPhone, Android and more.'
 headline: 'Please unblock challenges.cloudflare.com to proceed: how to fix it'
 date: '2026-11-28'
-updated: '2026-12-25'
+updated: '2027-01-01'
 keyword: 'please unblock challenges.cloudflare.com to proceed'
 faq:
   [
@@ -29,7 +29,7 @@ faq:
 
 # Please unblock challenges.cloudflare.com to proceed: how to fix it
 
-<p class="post-meta">By <a href="https://halit.org">Halit Sever</a> · <time datetime="2026-11-28">28 November 2026</time>, updated <time datetime="2026-12-25">25 December 2026</time></p>
+<p class="post-meta">By <a href="https://halit.org">Halit Sever</a> · <time datetime="2026-11-28">28 November 2026</time>, updated <time datetime="2027-01-01">1 January 2027</time></p>
 
 <p class="lead">The message means a website tried to run a Cloudflare bot check and your browser could not load it. Usually an ad blocker, a privacy extension, a VPN or a DNS filter is in the way. Open the page in a private window: if it works there, an extension is the cause, and you only need to turn it off for that one site.</p>
 
@@ -40,6 +40,12 @@ The button loads Cloudflare's script and runs a check with its public test key. 
 <ChallengeCheck />
 
 "Not blocked here" means your browser can reach the domain. It does not mean the other site will accept you, because this test key always passes.
+
+## Find what blocks it
+
+Two tests are enough to separate an extension from a network filter. Try the page in a private window, then on another network such as mobile data, and choose what happened.
+
+<BlockFinder />
 
 ## The quick fixes, in order
 
@@ -88,6 +94,17 @@ If it starts for everyone at once, wait. On 18 November 2025 Cloudflare had an o
 - **A network you don't manage:** ask the administrator to allow `challenges.cloudflare.com`. Many sites need it for sign-in forms.
 
 To check by hand, open `https://challenges.cloudflare.com/turnstile/v0/api.js` in a new tab. JavaScript code means the script is reachable. A block page or an error means something stops it.
+
+## The same message in other languages
+
+Cloudflare shows its checks in the language of the browser, so you may see one of these. The cause is the same.
+
+| Language   | Message and first step                                                                                                                                                         |
+| ---------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| French     | **Débloquez challenges.cloudflare.com pour continuer.** Ouvrez la page en navigation privée. Si elle fonctionne, désactivez votre bloqueur de publicités pour ce site.         |
+| Portuguese | **Desbloqueie challenges.cloudflare.com para continuar.** Abra a página em uma janela anônima. Se funcionar, desative o bloqueador de anúncios nesse site.                     |
+| German     | **Lassen Sie challenges.cloudflare.com zu, um fortzufahren.** Öffnen Sie die Seite in einem privaten Fenster. Klappt es dort, schalten Sie den Werbeblocker für die Seite aus. |
+| Spanish    | **Desbloquee challenges.cloudflare.com para continuar.** Abra la página en una ventana privada. Si funciona, desactive el bloqueador de anuncios en ese sitio.                 |
 
 ## What the domain does
 
