@@ -1,7 +1,7 @@
 ---
 title: 'Cloudflare Bot Fight Mode: Allow APIs, Zapier and Shopify'
 titleTemplate: false
-description: 'Bot Fight Mode blocks your API, webhooks or Shopify? See what was challenged, then build the allow rule for your IP list or a Skip rule for Super Bot Fight Mode.'
+description: 'Bot Fight Mode blocks your API, webhooks or Shopify? See what was challenged, and build an allow rule for your IP list or a Skip rule for Super Bot Fight Mode.'
 headline: 'Cloudflare Bot Fight Mode: what it blocks and how to let clients through'
 date: '2026-11-28'
 updated: '2026-12-31'

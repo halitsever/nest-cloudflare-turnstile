@@ -112,6 +112,6 @@ Unlimited widgets, up to 200 hostnames per widget, widgets that accept any hostn
 ## Related posts
 
 - [How Cloudflare Turnstile tells people from bots](/blog/what-is-cloudflare-turnstile)
-- [Turnstile or reCAPTCHA: what differs for your app](/blog/cloudflare-turnstile-vs-recaptcha)
+- [Cloudflare Turnstile vs Google reCAPTCHA, with a code converter](/blog/cloudflare-turnstile-vs-recaptcha)
 - [Bot Fight Mode, Super Bot Fight Mode and Turnstile compared](/blog/cloudflare-bot-fight-mode)
 - [All posts](/blog/)

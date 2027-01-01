@@ -132,5 +132,5 @@ No. The guard only talks to Cloudflare's siteverify endpoint, so it verifies Tur
 
 - [reCAPTCHA alternatives worth a look](/blog/recaptcha-alternatives)
 - [How Cloudflare Turnstile tells people from bots](/blog/what-is-cloudflare-turnstile)
-- [Turnstile or reCAPTCHA: what differs for your app](/blog/cloudflare-turnstile-vs-recaptcha)
+- [Cloudflare Turnstile vs Google reCAPTCHA, with a code converter](/blog/cloudflare-turnstile-vs-recaptcha)
 - [All posts](/blog/)
