@@ -42,7 +42,7 @@ Why a captcha widget alone protects nothing, what a server-side check must verif
 
 ## [Please unblock challenges.cloudflare.com to proceed: how to fix it](/blog/unblock-challenges-cloudflare-com)
 
-Seeing "Please unblock challenges.cloudflare.com to proceed"? Test your browser in one click, then fix it in Chrome, on iPhone, in ChatGPT or on your network.
+Two quick tests show what blocks challenges.cloudflare.com: an extension, your VPN or the network. Then get the exact fix for Chrome, iPhone, Android and more.
 
 ## [Verifying you are human: find out why it is stuck](/blog/verifying-you-are-human)
 

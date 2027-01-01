@@ -4,6 +4,7 @@ import { h } from 'vue';
 import BotException from './components/BotException.vue';
 import CaptchaCost from './components/CaptchaCost.vue';
 import CfBmReader from './components/CfBmReader.vue';
+import BlockFinder from './components/BlockFinder.vue';
 import ChallengeCheck from './components/ChallengeCheck.vue';
 import HumanCheck from './components/HumanCheck.vue';
 import HomePage from './components/HomePage.vue';
@@ -38,6 +39,7 @@ export default {
     app.component('BotException', BotException);
     app.component('CaptchaCost', CaptchaCost);
     app.component('CfBmReader', CfBmReader);
+    app.component('BlockFinder', BlockFinder);
     app.component('ChallengeCheck', ChallengeCheck);
     app.component('HumanCheck', HumanCheck);
     app.component('HomePage', HomePage);
