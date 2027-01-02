@@ -93,7 +93,7 @@ No. A Turnstile token can be verified once and expires after 300 seconds. Verify
 
 ## Related posts
 
-- [reCAPTCHA alternatives worth a look](/blog/recaptcha-alternatives)
+- [reCAPTCHA alternatives: filter seven by what you need](/blog/recaptcha-alternatives)
 - [How Cloudflare Turnstile tells people from bots](/blog/what-is-cloudflare-turnstile)
 - [Turnstile test keys, and what each pair answers](/blog/turnstile-test-keys)
 - [All posts](/blog/)

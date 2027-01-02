@@ -1,88 +1,102 @@
 ---
-title: 'reCAPTCHA Alternatives in 2026'
+title: 'reCAPTCHA Alternatives: Free, Open Source, No Cookies'
 titleTemplate: false
-description: 'reCAPTCHA alternatives compared: Cloudflare Turnstile, hCaptcha, ALTCHA and Friendly Captcha, how each one verifies visitors, and their free plans.'
-headline: 'reCAPTCHA alternatives worth a look'
+description: 'Filter seven reCAPTCHA alternatives by price, cookies, puzzles and hosting, and run a proof-of-work puzzle to see how long your visitors would wait.'
+headline: 'reCAPTCHA alternatives: filter seven by what you need'
 date: '2026-11-28'
+updated: '2027-01-02'
 keyword: 'recaptcha alternatives'
 faq:
   [
     {
       'q': 'What is the best free alternative to reCAPTCHA?',
-      'a': "Cloudflare Turnstile has a free plan with no cap on challenges and no image puzzles. ALTCHA's open-source widget is free and self-hosted. Which is best depends on hosting and privacy needs.",
+      'a': 'Cloudflare Turnstile if you want a hosted service: its free plan has no cap on checks and shows no image puzzles. Cap and the ALTCHA widget are free and open source if you can run the server side yourself.',
     },
     {
-      'q': 'Is there a reCAPTCHA alternative without cookies?',
-      'a': "ALTCHA and Friendly Captcha both state that they set no cookies. Check each vendor's privacy terms for the details that matter to you.",
+      'q': 'Which reCAPTCHA alternatives set no cookies?',
+      'a': "Cap, ALTCHA, mosparo, Friendly Captcha and Private Captcha each say on their own sites that they set or need no cookies. Cookies are one part of a privacy review, so read the vendor's data processing terms as well.",
     },
     {
-      'q': 'Do reCAPTCHA alternatives still need server-side verification?',
-      'a': 'Yes. Every one of them hands the browser a token or solution that your server must check before it trusts the request.',
+      'q': 'Is there an open source alternative to reCAPTCHA?',
+      'a': 'Yes. Cap uses the Apache 2.0 license, and the ALTCHA widget and mosparo use MIT. Private Captcha publishes its code too, but its license allows self-hosting for non-commercial use only.',
+    },
+    {
+      'q': 'Do I still need to check the token on my server?',
+      'a': 'Yes. Every service here gives the browser a token or a solution, and your server has to verify it. A bot can post to your form without ever loading the widget.',
     },
   ]
 ---
 
-# reCAPTCHA alternatives worth a look
+# reCAPTCHA alternatives: filter seven by what you need
 
-<p class="post-meta">By <a href="https://halit.org">Halit Sever</a> · <time datetime="2026-11-28">28 November 2026</time></p>
+<p class="post-meta">By <a href="https://halit.org">Halit Sever</a> · <time datetime="2026-11-28">28 November 2026</time>, updated <time datetime="2027-01-02">2 January 2027</time></p>
 
-<p class="lead">People look for a reCAPTCHA alternative for three reasons: image puzzles that annoy visitors, the monthly limit on Google's free tier, and privacy reviews. Four services come up most often. Each is described here from its own website and docs as of November 2026.</p>
+<p class="lead">For most sites, Cloudflare Turnstile is the easiest free replacement for reCAPTCHA. If you want to run it yourself, look at Cap or ALTCHA. Enter your traffic and tick what matters to see what is left.</p>
 
-## The four options at a glance
+<CaptchaAlternatives />
 
-| Service              | How it checks the visitor                                      | Hosting                        | Free option                                     |
-| -------------------- | -------------------------------------------------------------- | ------------------------------ | ----------------------------------------------- |
-| Cloudflare Turnstile | Background JavaScript challenges; a checkbox only when needed  | Cloudflare                     | Up to 20 widgets, no cap on challenges          |
-| hCaptcha             | Visual challenge on the free plan; passive modes on paid plans | hCaptcha                       | Free plan                                       |
-| ALTCHA               | Proof-of-work in the browser                                   | Self-hosted, or ALTCHA's cloud | Open-source widget, MIT licensed                |
-| Friendly Captcha     | Proof-of-work puzzle solved in the background                  | Friendly Captcha               | Free plan for non-commercial, low-traffic sites |
+Plans and prices come from each vendor's own page, read on 2 January 2027, without tax. For comparison, Google gives 10,000 free assessments a month per organization, and the next step is $8 a month up to 100,000 ([tiers](https://docs.cloud.google.com/recaptcha/docs/compare-tiers)).
 
-For reference, Google's own free tier is reCAPTCHA Essentials, with up to 10,000 assessments a month per organization ([tier comparison](https://docs.cloud.google.com/recaptcha/docs/compare-tiers)).
+## How long does proof of work keep a visitor waiting?
 
-## Cloudflare Turnstile
+Cap, ALTCHA, Friendly Captcha and Private Captcha replace the picture puzzle with a small calculation in the browser. Try one:
 
-Turnstile is Cloudflare's "smart CAPTCHA alternative". It collects signals with small non-interactive JavaScript challenges and avoids showing a puzzle. Widgets come in Managed, non-interactive and invisible modes, and any site can embed one without moving its DNS or traffic to Cloudflare. The free plan allows up to 20 widgets with 10 hostnames each and has no cap on challenges ([plans](https://developers.cloudflare.com/turnstile/plans/)).
+<ProofOfWork />
 
-Migration is short: a compatibility script, `api.js?compat=recaptcha`, registers Turnstile as `grecaptcha` and fills the `g-recaptcha-response` field, for code written against reCAPTCHA v2 ([migration docs](https://developers.cloudflare.com/turnstile/migration/recaptcha/)). On the server you change the siteverify URL. Turnstile has no score, so code that reads reCAPTCHA v3 scores needs a rethink.
+This is our own puzzle, not any vendor's code. It hashes a random text with a secret number and lets your browser count up until the hash matches. Real services can change the size from visitor to visitor, and some use slower hash functions that are harder to speed up with a graphics card.
 
-## hCaptcha
+Run it on an old phone too. The same puzzle takes longer there, while a bot owner can rent fast machines. That is why proof of work raises the cost of sending thousands of requests but does not stop someone who sends ten. Cap adds a browser check for that reason, and the other three can raise the difficulty for suspicious traffic, some of them only in paid plans.
 
-hCaptcha says its methods are API-compatible with reCAPTCHA, and its script installs a `grecaptcha` hook by default. The free plan gives "a classic CAPTCHA experience in which most users will generally see a challenge". The Pro plan adds a passive mode in which fewer than 0.1% of legitimate users see one, and Enterprise adds a risk score ([hCaptcha Pro](https://www.hcaptcha.com/pro)). Its siteverify endpoint takes a URL-encoded form POST, not JSON ([docs](https://docs.hcaptcha.com/)).
+## Hosted services
 
-## ALTCHA
+**Cloudflare Turnstile** checks the browser in the background and sometimes shows a checkbox. You don't need to move your DNS or traffic to Cloudflare. The free plan covers 20 widgets with 10 hostnames each and doesn't limit checks ([plans](https://developers.cloudflare.com/turnstile/plans/)). It returns no score, so code that reads a reCAPTCHA v3 score needs a different rule. The [reCAPTCHA to Turnstile converter](/blog/cloudflare-turnstile-vs-recaptcha) rewrites the rest.
 
-ALTCHA replaces the visual challenge with a silent proof-of-work: the browser spends a little CPU time solving a puzzle that is cheap for one visitor and costly for a bot sending thousands of requests. The open-source widget is MIT licensed and free, and you verify solutions on your own server with one of its libraries (JavaScript, Python, Go, Java, PHP and more). ALTCHA also sells a hosted cloud service and a self-hosted platform called Sentinel ([altcha.org](https://altcha.org/)). The site says ALTCHA sets no cookies and does no fingerprinting.
+**hCaptcha** keeps reCAPTCHA's API, so the switch is small. On the free plan most visitors see a challenge. Pro lets 99.9% through without one, by its own figure, for $139 a month or $99 when billed yearly ([pricing](https://www.hcaptcha.com/pricing)). You can [try it next to reCAPTCHA and Turnstile](/blog/hcaptcha-vs-recaptcha-vs-turnstile).
 
-## Friendly Captcha
+**Friendly Captcha** is run by a German company. Paid plans go from €9 for 1,000 checks to €200 for 50,000. The free plan is for non-commercial sites with one domain ([plans](https://friendlycaptcha.com/signup/)).
 
-Friendly Captcha is a German company. It generates a unique crypto puzzle for each device, which is solved in the background, usually within a few seconds. It states it does not track users and sets no cookies. A free plan covers one domain and up to 1,000 requests a month for non-commercial, low-traffic sites; paid plans raise the limits ([friendlycaptcha.com](https://friendlycaptcha.com/)).
+**Private Captcha** runs only on EU companies' servers. It starts at €9 a month for 5,000 checks when you pay for a year ([pricing](https://privatecaptcha.com/#pricing)).
 
-## How to choose
+**ALTCHA Cloud** is the managed version of the open source widget, hosted in the EU, from €47 a month. Its limits are soft: you get an email, and checks keep working ([pricing](https://altcha.org/pricing/)).
 
-- **No puzzles, no bill, a large site:** Turnstile's free plan has no challenge cap.
-- **Smallest code change from reCAPTCHA v2:** hCaptcha or Turnstile in compatibility mode.
-- **Nothing leaves your own servers:** ALTCHA's self-hosted widget and server library.
-- **EU-based vendor:** Friendly Captcha, or ALTCHA's EU-hosted cloud.
+## Open source, on your own server
 
-Proof-of-work services and Turnstile all still need a server-side check. A widget in the browser proves nothing until your backend has verified its token or solution, as the post on [server-side verification](/blog/verify-captcha-server-side) explains.
+| Project                                        | License    | What you run              |
+| ---------------------------------------------- | ---------- | ------------------------- |
+| [Cap](https://trycap.dev/guide/)               | Apache 2.0 | A Docker server           |
+| [ALTCHA](https://github.com/altcha-org/altcha) | MIT        | A library in your backend |
+| [mosparo](https://mosparo.io/)                 | MIT        | A web app on your hosting |
 
-## Using Turnstile from NestJS
+Cap comes with a dashboard, site keys and a `siteverify` address like the one reCAPTCHA has. ALTCHA is smaller: your backend creates the challenge and checks the answer, and there is nothing else to host. mosparo works differently. It reads what was typed and compares it with your spam rules, which suits a contact form better than a login page.
 
-If you pick Turnstile and your API is NestJS, nest-cloudflare-turnstile verifies the token in a guard: `@TurnstileCaptcha()` on a route, the secret key in `TurnstileModule.forRoot()`. Start with the [get started guide](/get-started), try the widget on the [live demo](/demo/), or move an existing reCAPTCHA setup with the [migration guide](/from-google-recaptcha).
+Private Captcha's code is public as well, but its license allows self-hosting only for non-commercial use.
+
+## Before you switch
+
+1. Put the new widget on one form and keep reCAPTCHA on the rest.
+2. Change the server check in the same release. Each service has its own address and secret key, and a token is worth nothing until [your server has verified it](/blog/verify-captcha-server-side).
+3. Compare spam and failed submissions for two weeks, then move the other forms.
+4. Remove Google's script and update your privacy notice.
+
+If your API runs on NestJS and you choose Turnstile, nest-cloudflare-turnstile does the server check in a guard. Start with the [get started guide](/get-started), or follow the [move from reCAPTCHA](/from-google-recaptcha).
 
 ## FAQ
 
 ### What is the best free alternative to reCAPTCHA?
 
-Cloudflare Turnstile has a free plan with no cap on challenges and no image puzzles. ALTCHA's open-source widget is free and self-hosted. Which is best depends on hosting and privacy needs.
+Cloudflare Turnstile if you want a hosted service: its free plan has no cap on checks and shows no image puzzles. Cap and the ALTCHA widget are free and open source if you can run the server side yourself.
 
-### Is there a reCAPTCHA alternative without cookies?
+### Which reCAPTCHA alternatives set no cookies?
 
-ALTCHA and Friendly Captcha both state that they set no cookies. Check each vendor's privacy terms for the details that matter to you.
+Cap, ALTCHA, mosparo, Friendly Captcha and Private Captcha each say on their own sites that they set or need no cookies. Cookies are one part of a privacy review, so read the vendor's data processing terms as well.
 
-### Do reCAPTCHA alternatives still need server-side verification?
+### Is there an open source alternative to reCAPTCHA?
 
-Yes. Every one of them hands the browser a token or solution that your server must check before it trusts the request.
+Yes. Cap uses the Apache 2.0 license, and the ALTCHA widget and mosparo use MIT. Private Captcha publishes its code too, but its license allows self-hosting for non-commercial use only.
+
+### Do I still need to check the token on my server?
+
+Yes. Every service here gives the browser a token or a solution, and your server has to verify it. A bot can post to your form without ever loading the widget.
 
 ## Related posts
 

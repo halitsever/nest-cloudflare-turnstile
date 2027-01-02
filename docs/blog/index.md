@@ -12,9 +12,9 @@ description: 'Guides to Cloudflare Turnstile and its bot checks: token verificat
 
 What each widget adds to your page in our test, who sees a puzzle, free plans, scores, token lifetime and which one to pick.
 
-## [reCAPTCHA alternatives worth a look](/blog/recaptcha-alternatives)
+## [reCAPTCHA alternatives: filter seven by what you need](/blog/recaptcha-alternatives)
 
-reCAPTCHA alternatives compared: Cloudflare Turnstile, hCaptcha, ALTCHA and Friendly Captcha, how each one verifies visitors, and their free plans.
+Filter seven reCAPTCHA alternatives by price, cookies, puzzles and hosting, and run a proof-of-work puzzle to see how long your visitors would wait.
 
 ## [How Cloudflare Turnstile tells people from bots](/blog/what-is-cloudflare-turnstile)
 
