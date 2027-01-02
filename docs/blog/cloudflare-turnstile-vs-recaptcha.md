@@ -122,6 +122,6 @@ Yes: the siteverify URL, the token field name and the result fields change. With
 ## Related posts
 
 - [hCaptcha vs reCAPTCHA vs Turnstile, measured and compared](/blog/hcaptcha-vs-recaptcha-vs-turnstile)
-- [reCAPTCHA alternatives worth a look](/blog/recaptcha-alternatives)
+- [reCAPTCHA alternatives: filter seven by what you need](/blog/recaptcha-alternatives)
 - [Captcha checks belong on the server](/blog/verify-captcha-server-side)
 - [All posts](/blog/)

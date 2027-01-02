@@ -2,6 +2,7 @@ import DefaultTheme from 'vitepress/theme-without-fonts';
 import { withBase, type Theme } from 'vitepress';
 import { h } from 'vue';
 import BotException from './components/BotException.vue';
+import CaptchaAlternatives from './components/CaptchaAlternatives.vue';
 import CaptchaCost from './components/CaptchaCost.vue';
 import CaptchaTry from './components/CaptchaTry.vue';
 import CfBmReader from './components/CfBmReader.vue';
@@ -13,6 +14,7 @@ import Error503 from './components/Error503.vue';
 import NetInternals from './components/NetInternals.vue';
 import NotFound from './components/NotFound.vue';
 import PortCheck from './components/PortCheck.vue';
+import ProofOfWork from './components/ProofOfWork.vue';
 import RecaptchaConvert from './components/RecaptchaConvert.vue';
 import RedirectLoop from './components/RedirectLoop.vue';
 import TestKeys from './components/TestKeys.vue';
@@ -38,6 +40,7 @@ export default {
     }),
   enhanceApp({ app }) {
     app.component('BotException', BotException);
+    app.component('CaptchaAlternatives', CaptchaAlternatives);
     app.component('CaptchaCost', CaptchaCost);
     app.component('CaptchaTry', CaptchaTry);
     app.component('CfBmReader', CfBmReader);
@@ -48,6 +51,7 @@ export default {
     app.component('Error503', Error503);
     app.component('NetInternals', NetInternals);
     app.component('PortCheck', PortCheck);
+    app.component('ProofOfWork', ProofOfWork);
     app.component('RecaptchaConvert', RecaptchaConvert);
     app.component('RedirectLoop', RedirectLoop);
     app.component('TestKeys', TestKeys);

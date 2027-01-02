@@ -80,6 +80,8 @@ If the form sits far down the page, load the widget when the visitor gets near i
 
 **What it costs above the free plan.** hCaptcha Pro is $99 a month when you pay for a year, or $139 month by month, with 100,000 evaluations. reCAPTCHA takes $8 a month from 10,001 to 100,000 assessments, and even the free tier needs a payment method in Google Cloud. Turnstile's free plan doesn't count checks. For your own numbers, use the [captcha price calculator](/blog/cloudflare-turnstile-pricing).
 
+None of the three right for you? [Filter seven reCAPTCHA alternatives](/blog/recaptcha-alternatives), three of them open source, by price, cookies and hosting.
+
 The figures come from each vendor's documentation and pricing page as of November 2026, with plans and prices read again on 1 January 2027: [reCAPTCHA v3](https://developers.google.com/recaptcha/docs/v3), [reCAPTCHA verify](https://developers.google.com/recaptcha/docs/verify), [reCAPTCHA tiers](https://docs.cloud.google.com/recaptcha/docs/compare-tiers), [hCaptcha docs](https://docs.hcaptcha.com/), [hCaptcha Pro](https://www.hcaptcha.com/pro), [hCaptcha pricing](https://www.hcaptcha.com/pricing), [hCaptcha plans](https://www.hcaptcha.com/plans), [Turnstile server-side validation](https://developers.cloudflare.com/turnstile/get-started/server-side-validation/) and [Turnstile plans](https://developers.cloudflare.com/turnstile/plans/). Prices and limits change, so check those pages before you choose.
 
 ## hCaptcha vs reCAPTCHA: the difference in short
@@ -148,7 +150,7 @@ No. The guard only talks to Cloudflare's siteverify endpoint, so it verifies Tur
 
 ## Related posts
 
-- [reCAPTCHA alternatives worth a look](/blog/recaptcha-alternatives)
+- [reCAPTCHA alternatives: filter seven by what you need](/blog/recaptcha-alternatives)
 - [How Cloudflare Turnstile tells people from bots](/blog/what-is-cloudflare-turnstile)
 - [Cloudflare Turnstile vs Google reCAPTCHA, with a code converter](/blog/cloudflare-turnstile-vs-recaptcha)
 - [All posts](/blog/)
